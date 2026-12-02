@@ -86,7 +86,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const isGym = product.slug === "gym-management";
   const downloadUrl =
     product.downloadUrl ||
-    "https://www.mediafire.com/file/6fqyxw0h78z8ahf/Royal-Gym-Release.apk/file";
+    "https://www.mediafire.com/file/4tzl2ifyeess725/app-release.apk/file";
 
   if (isGym && product.detailedFeatures && product.screenshots) {
     return (
