@@ -78,11 +78,14 @@ export async function generateMetadata({
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = PRODUCTS.find((p) => p.slug === slug);
+  const productIndex = PRODUCTS.findIndex((p) => p.slug === slug);
+  const product = productIndex >= 0 ? PRODUCTS[productIndex] : undefined;
 
   if (!product) {
     notFound();
   }
+
+  const nextProduct = PRODUCTS[(productIndex + 1) % PRODUCTS.length];
 
   const isGym = product.slug === "gym-management";
   const downloadUrl = product.downloadUrl || GYM_APK_URL;
@@ -340,6 +343,33 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
           </ScrollReveal>
         </section>
+
+        <div className="mt-16 pt-12 border-t border-[#262626]">
+          <ScrollReveal>
+            <Link
+              href={`/products/${nextProduct.slug}`}
+              className="group bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:-translate-y-1 transition-all duration-300 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+            >
+              <div>
+                <span className="font-mono-label text-xs text-[#A3E635] tracking-widest block mb-2">
+                  NEXT PRODUCT
+                </span>
+                <p className="font-heading text-3xl sm:text-4xl font-bold text-white group-hover:text-[#A3E635] transition-colors">
+                  {nextProduct.name}
+                </p>
+                <p className="font-body text-sm text-[#A3A3A3] mt-1">
+                  {nextProduct.tagline}
+                </p>
+              </div>
+              <span
+                className="font-heading text-3xl text-[#A3E635] transition-transform duration-300 group-hover:translate-x-2 self-start sm:self-center"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </Link>
+          </ScrollReveal>
+        </div>
       </article>
     );
   }
@@ -439,6 +469,33 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
           </ScrollReveal>
         </div>
+      </div>
+
+      <div className="mt-20 sm:mt-24 pt-12 border-t border-[#262626]">
+        <ScrollReveal>
+          <Link
+            href={`/products/${nextProduct.slug}`}
+            className="group bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:-translate-y-1 transition-all duration-300 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+          >
+            <div>
+              <span className="font-mono-label text-xs text-[#A3E635] tracking-widest block mb-2">
+                NEXT PRODUCT
+              </span>
+              <p className="font-heading text-3xl sm:text-4xl font-bold text-white group-hover:text-[#A3E635] transition-colors">
+                {nextProduct.name}
+              </p>
+              <p className="font-body text-sm text-[#A3A3A3] mt-1">
+                {nextProduct.tagline}
+              </p>
+            </div>
+            <span
+              className="font-heading text-3xl text-[#A3E635] transition-transform duration-300 group-hover:translate-x-2 self-start sm:self-center"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </Link>
+        </ScrollReveal>
       </div>
     </article>
   );

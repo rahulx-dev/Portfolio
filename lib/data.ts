@@ -54,13 +54,13 @@ export interface ProductItem {
 export const SITE_METADATA = {
   title: "Lucky — Android & Web App Developer",
   description:
-    "Android and web developer in Bokaro, India. I design, build, and ship apps end to end—clean interfaces, offline-first mobile apps, and fast web software.",
+    "Android and web developer in Bokaro, India. I design, build, and ship apps end to end clean interfaces, offline first mobile apps, and fast web software.",
   url: "https://luckyxdev.me",
   author: "Lucky",
   displayName: "Lucky",
   handle: "luckyxdev",
   location: "Bokaro, India",
-  copyrightYear: "2026",
+  copyrightYear: "2027",
   socials: [
     {
       label: "GITHUB",
@@ -77,7 +77,7 @@ export const GYM_APK_URL =
   "https://www.mediafire.com/file/50y7ny39wob8xui/Royal-Gym-Client-Release.apk/file";
 
 export const ABOUT_COPY =
-  "Developer from Jharkhand, India. I build Android and web apps end to end—no bloat, just software that ships.";
+  "Developer from Jharkhand, India. I build Android and web apps end to end no bloat, just software that ships.";
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -85,7 +85,7 @@ export const PROJECTS: ProjectItem[] = [
     slug: "arise",
     name: "ARISE",
     tagline: "Fitness tracker with workout-gated app blocking.",
-    year: "2026",
+    year: "2027",
     type: "MOBILE APP",
     metaStatus: "ACTIVE DEV",
     whatItIs: [
@@ -93,7 +93,7 @@ export const PROJECTS: ProjectItem[] = [
       "Complete exercise targets to unlock restricted apps on your phone.",
     ],
     builtWith: ["React Native", "TypeScript", "Tailwind CSS", "Expo", "SQLite"],
-    status: "In development • Launching 2026",
+    status: "In development • Launching 2027",
   },
   {
     id: "gym-management",
@@ -104,7 +104,7 @@ export const PROJECTS: ProjectItem[] = [
     type: "ANDROID APP",
     metaStatus: "RELEASED",
     whatItIs: [
-      "Built for gym owners to track members, calculate monthly dues, and send one-tap WhatsApp reminders without spreadsheets.",
+      "Built for gym owners to track members, calculate monthly dues, and send one tap WhatsApp reminders without spreadsheets.",
     ],
     builtWith: ["React Native", "Expo", "SQLite", "TypeScript"],
     status: "Android APK available for download.",
@@ -239,16 +239,16 @@ export const PRODUCTS: ProductItem[] = [
     id: "arise",
     slug: "arise",
     name: "ARISE",
-    tagline: "Fitness app with OS-level app blocking.",
+    tagline: "Fitness app with OS level app blocking.",
     tag: "COMING SOON",
     type: "MOBILE APP",
     metaStatus: "IN DEVELOPMENT",
     isDownloadDisabled: true,
     buttonText: "APK COMING SOON",
     features: [
-      "Workout-to-unlock app restriction engine",
-      "Streak-based daily habit tracking",
-      "100% on-device data privacy",
+      "Workout to unlock app restriction engine",
+      "Streak based daily habit tracking",
+      "100% on device data privacy",
     ],
   },
 ];
