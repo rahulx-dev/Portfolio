@@ -5,7 +5,7 @@ import SectionHeader from "./SectionHeader";
 const SERVICES = [
   {
     title: "Android Apps",
-    desc: "Idea to signed APK. Offline-first React Native apps.",
+    desc: "Idea to signed APK. Offline first React Native apps.",
     points: [
       "UI, logic & local storage",
       "APK or Play Store delivery + source code",
@@ -13,7 +13,7 @@ const SERVICES = [
   },
   {
     title: "Web Apps",
-    desc: "Fast React and Next.js dashboards and full-stack tools.",
+    desc: "Fast React and Next.js dashboards and full stack tools.",
     points: [
       "Next.js frontend + Node backend",
       "Deployed live on your domain",
@@ -23,7 +23,7 @@ const SERVICES = [
     title: "Business Websites",
     desc: "Sharp local business sites built for WhatsApp enquiries.",
     points: [
-      "Mobile-first & SEO-ready",
+      "Mobile-first & SEO ready",
       "Direct WhatsApp + call actions",
     ],
   },

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ScrollReveal from "@/components/ScrollReveal";
 import PhoneShot from "@/components/PhoneShot";
-import MagneticButton from "@/components/MagneticButton";
+import DownloadApkButton from "@/components/DownloadApkButton";
 import { PROJECTS, GYM_APK_URL, SITE_METADATA } from "@/lib/data";
 
 interface ProjectPageProps {
@@ -138,17 +138,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         {project.slug === "gym-management" && (
           <div className="mt-8">
-            <MagneticButton>
-              <a
-                href={GYM_APK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-sm font-bold tracking-widest hover:bg-white transition-colors rounded-full"
-              >
-                <span>DOWNLOAD APK</span>
-                <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
-              </a>
-            </MagneticButton>
+            <DownloadApkButton slug="gym-management" href={GYM_APK_URL} size="lg" />
           </div>
         )}
       </div>
@@ -211,17 +201,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {project.status}
           </p>
           {project.slug === "gym-management" && (
-            <MagneticButton>
-              <a
-                href={GYM_APK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-8 py-2.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs font-bold tracking-wider hover:bg-white transition-colors rounded-full"
-              >
-                <span>DOWNLOAD APK</span>
-                <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
-              </a>
-            </MagneticButton>
+            <DownloadApkButton slug="gym-management" href={GYM_APK_URL} size="md" />
           )}
         </ScrollReveal>
       </div>

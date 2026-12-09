@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ScrollReveal from "@/components/ScrollReveal";
 import PhoneShot from "@/components/PhoneShot";
-import MagneticButton from "@/components/MagneticButton";
+import DownloadApkButton from "@/components/DownloadApkButton";
+import ProductCommunity from "@/components/ProductCommunity";
 import { PRODUCTS, GYM_APK_URL, SITE_METADATA } from "@/lib/data";
 
 interface ProductPageProps {
@@ -157,17 +158,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
-                <MagneticButton>
-                  <a
-                    href={downloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-8 sm:px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs sm:text-sm font-bold tracking-widest hover:bg-white transition-colors rounded-full"
-                  >
-                    <span>DOWNLOAD APK</span>
-                    <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
-                  </a>
-                </MagneticButton>
+                <DownloadApkButton slug={product.slug} href={downloadUrl} size="lg" />
 
                 <a
                   href="#screenshots"
@@ -329,20 +320,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <p className="font-body text-base sm:text-lg text-[#A3A3A3] max-w-xl mx-auto mb-8 leading-relaxed">
                 Download the APK, activate once, and run offline forever.
               </p>
-              <MagneticButton>
-                <a
-                  href={downloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs sm:text-sm font-bold tracking-widest hover:bg-white transition-colors rounded-full"
-                >
-                  <span>DOWNLOAD APK</span>
-                  <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
-                </a>
-              </MagneticButton>
+              <DownloadApkButton slug={product.slug} href={downloadUrl} size="lg" />
             </div>
           </ScrollReveal>
         </section>
+
+        <div className="w-full h-px bg-[#262626] my-16 sm:my-24" />
+
+        <ProductCommunity slug={product.slug} />
 
         <div className="mt-16 pt-12 border-t border-[#262626]">
           <ScrollReveal>
@@ -454,24 +439,18 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   {product.buttonText}
                 </button>
               ) : (
-                <MagneticButton>
-                  <a
-                    href={downloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs sm:text-sm font-bold tracking-widest hover:bg-white transition-colors rounded-full"
-                  >
-                    <span>DOWNLOAD APK</span>
-                    <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
-                  </a>
-                </MagneticButton>
+                <DownloadApkButton slug={product.slug} href={downloadUrl} size="lg" />
               )}
             </div>
           </ScrollReveal>
         </div>
       </div>
 
-      <div className="mt-20 sm:mt-24 pt-12 border-t border-[#262626]">
+      <div className="w-full h-px bg-[#262626] my-16 sm:my-24" />
+
+      <ProductCommunity slug={product.slug} />
+
+      <div className="mt-16 pt-12 border-t border-[#262626]">
         <ScrollReveal>
           <Link
             href={`/products/${nextProduct.slug}`}

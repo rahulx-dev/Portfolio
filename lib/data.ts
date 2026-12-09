@@ -60,7 +60,7 @@ export const SITE_METADATA = {
   displayName: "Lucky",
   handle: "luckyxdev",
   location: "Bokaro, India",
-  copyrightYear: "2027",
+  copyrightYear: "2026",
   socials: [
     {
       label: "GITHUB",
@@ -84,7 +84,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "arise",
     slug: "arise",
     name: "ARISE",
-    tagline: "Fitness tracker with workout-gated app blocking.",
+    tagline: "Fitness tracker with workout gated app blocking.",
     year: "2027",
     type: "MOBILE APP",
     metaStatus: "ACTIVE DEV",
