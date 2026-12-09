@@ -95,7 +95,7 @@ export default function Navigation() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative min-h-[44px] inline-flex items-center font-mono-label text-[13px] tracking-widest transition-colors ${
+                className={`nav-link min-h-[44px] text-[13px] tracking-widest ${
                   item.active ? "text-[#A3E635]" : "text-[#A3A3A3] hover:text-white"
                 }`}
               >
@@ -104,7 +104,7 @@ export default function Navigation() {
                   <motion.span
                     layoutId="nav-active-underline"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute bottom-2 left-0 right-0 h-[2px] bg-[#A3E635]"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#A3E635]"
                   />
                 )}
               </Link>
@@ -113,7 +113,7 @@ export default function Navigation() {
             <Link
               href="/#contact"
               onClick={handleContactClick}
-              className="nav-link min-h-[44px] inline-flex items-center text-[13px] tracking-widest text-[#A3A3A3] hover:text-white"
+              className="nav-link min-h-[44px] text-[13px] tracking-widest text-[#A3A3A3] hover:text-white"
             >
               CONTACT
             </Link>
