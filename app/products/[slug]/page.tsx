@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ScrollReveal from "@/components/ScrollReveal";
 import PhoneShot from "@/components/PhoneShot";
-import { PRODUCTS } from "@/lib/data";
+import MagneticButton from "@/components/MagneticButton";
+import { PRODUCTS, GYM_APK_URL, SITE_METADATA } from "@/lib/data";
 
 interface ProductPageProps {
   params: Promise<{
@@ -15,12 +16,12 @@ const PRODUCT_META: Record<string, { title: string; description: string }> = {
   arise: {
     title: "ARISE — Coming Soon | Lucky",
     description:
-      "ARISE — the gamified fitness app by Lucky. Android APK coming soon.",
+      "ARISE gamifies daily workouts with app-blocking discipline. Android APK in development.",
   },
   "gym-management": {
     title: "Download Royal Gym APK | Lucky",
     description:
-      "An offline-first Android app built to replace manual gym registers. Track member dues, settle payments, digital receipts, and WhatsApp reminders with zero cloud fees.",
+      "Offline-first Android app replacing gym registers. Track dues, settle fees, generate receipts, and send WhatsApp reminders.",
   },
 };
 
@@ -43,7 +44,7 @@ export async function generateMetadata({
     };
   }
 
-  const url = `https://luckyxdev.me/products/${product.slug}`;
+  const url = `${SITE_METADATA.url}/products/${product.slug}`;
 
   return {
     title: meta.title,
@@ -84,23 +85,47 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   }
 
   const isGym = product.slug === "gym-management";
-  const downloadUrl =
-    product.downloadUrl ||
-    "https://www.mediafire.com/file/4tzl2ifyeess725/app-release.apk/file";
+  const downloadUrl = product.downloadUrl || GYM_APK_URL;
+  const meta = PRODUCT_META[product.slug];
+
+  const softwareSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: product.name,
+    operatingSystem: "Android",
+    applicationCategory: isGym ? "BusinessApplication" : "HealthApplication",
+    description: meta?.description || product.intro || product.tagline,
+    url: `${SITE_METADATA.url}/products/${product.slug}`,
+    ...(isGym ? { downloadUrl } : {}),
+    author: {
+      "@type": "Person",
+      name: SITE_METADATA.author,
+      url: SITE_METADATA.url,
+    },
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "INR",
+    },
+  };
 
   if (isGym && product.detailedFeatures && product.screenshots) {
     return (
       <article className="max-w-6xl mx-auto px-6 sm:px-8 md:px-12 py-16 sm:py-24">
-        {/* Navigation Breadcrumb */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+        />
+
         <div className="flex items-center justify-between mb-12 sm:mb-16">
           <Link
             href="/products"
-            className="nav-link font-mono-label text-xs sm:text-sm text-[#A3A3A3] hover:text-[#A3E635] transition-colors"
+            className="nav-link min-h-[44px] font-mono-label text-xs sm:text-sm text-[#A3A3A3] hover:text-[#A3E635] transition-colors"
           >
             ← ALL PRODUCTS
           </Link>
           <div className="flex items-center gap-3">
-            <span className="font-mono-label text-xs text-[#737373]">
+            <span className="font-mono-label text-xs text-[#8F8F8F]">
               {product.type}
             </span>
             <span className="font-mono-label text-xs px-2.5 py-0.5 bg-[#141414] border border-[#262626] text-[#A3E635]">
@@ -109,7 +134,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         </div>
 
-        {/* 1. Hero Section */}
         <section className="mb-20 sm:mb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 items-center">
             <div className="lg:col-span-7 flex flex-col justify-center">
@@ -130,20 +154,23 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href={downloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center min-h-[48px] px-8 sm:px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs sm:text-sm font-bold tracking-widest hover:bg-white transition-colors focus-visible:outline-none rounded-full"
-                >
-                  DOWNLOAD APK ↗
-                </a>
+                <MagneticButton>
+                  <a
+                    href={downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-8 sm:px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs sm:text-sm font-bold tracking-widest hover:bg-white transition-colors rounded-full"
+                  >
+                    <span>DOWNLOAD APK</span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+                  </a>
+                </MagneticButton>
 
                 <a
                   href="#screenshots"
-                  className="inline-flex items-center justify-center min-h-[48px] px-7 sm:px-8 py-3.5 bg-[#141414] hover:bg-[#1f1f1f] border border-[#262626] hover:border-[#A3E635] text-white font-mono-label text-xs sm:text-sm font-bold tracking-wider transition-colors rounded-full focus-visible:outline-none"
+                  className="inline-flex items-center justify-center min-h-[48px] px-7 sm:px-8 py-3.5 bg-[#141414] hover:bg-[#1f1f1f] border border-[#262626] hover:border-[#A3E635] text-white font-mono-label text-xs sm:text-sm font-bold tracking-wider transition-colors rounded-full"
                 >
-                  SEE IT IN ACTION ↓
+                  SEE SCREENS ↓
                 </a>
               </div>
             </div>
@@ -153,7 +180,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="w-full bg-[#141414] bg-dots-texture border border-[#262626] flex items-center justify-center p-8 sm:p-12 overflow-hidden">
                   <PhoneShot
                     src="/gym/01-home-overview.jpg"
-                    alt="Royal Gym app home screen showing collected and pending fees"
+                    alt="Royal Gym home dashboard showing collected and pending fees"
                     className="w-[230px] sm:w-[260px] md:w-[280px] h-[430px] sm:h-[480px] md:h-[510px]"
                     priority
                   />
@@ -163,7 +190,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         </section>
 
-        {/* 2. Highlights Strip */}
         {product.highlights && (
           <ScrollReveal className="mb-20 sm:mb-28">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -186,21 +212,20 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         <div className="w-full h-px bg-[#262626] mb-16 sm:mb-24" />
 
-        {/* 3. Features Section */}
         <section className="mb-20 sm:mb-28">
           <div className="mb-12">
             <p className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest mb-3">
               FEATURES
             </p>
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight uppercase">
-              Everything a gym desk does. In one app.
+              Built for the gym desk.
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {product.detailedFeatures.map((feature, index) => (
-              <ScrollReveal key={index} delay={index * 0.05}>
-                <div className="h-full bg-[#141414] border border-[#262626] hover:border-[#A3E635] transition-colors p-7 flex flex-col justify-between">
+              <ScrollReveal key={index} delay={index * 0.04}>
+                <div className="h-full bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:-translate-y-1 transition-all duration-300 p-7 flex flex-col justify-between">
                   <div>
                     <div className="font-mono-label text-xs text-[#A3E635] font-bold mb-4">
                       0{index + 1}
@@ -220,26 +245,24 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         <div className="w-full h-px bg-[#262626] mb-16 sm:mb-24" />
 
-        {/* 4. Screenshots Section */}
         <section id="screenshots" className="mb-20 sm:mb-28 scroll-mt-24">
           <div className="mb-12">
             <p className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest mb-3">
               INSIDE THE APP
             </p>
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight uppercase mb-3">
-              Inside the app
+              App screens
             </h2>
             <p className="font-body text-sm sm:text-base text-[#A3A3A3]">
-              Swipe horizontally on mobile or browse below to explore Royal Gym workflows.
+              Every workflow from onboarding to fee receipts.
             </p>
           </div>
 
-          {/* Responsive gallery: horizontal scroll on mobile, responsive grid on desktop */}
-          <div className="flex overflow-x-auto pb-6 gap-6 snap-x snap-mandatory scrollbar-thin md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8">
+          <div className="flex overflow-x-auto pb-6 gap-6 snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8">
             {product.screenshots.map((shot, index) => (
               <div
                 key={index}
-                className="min-w-[260px] sm:min-w-[290px] md:min-w-0 snap-center flex-shrink-0 flex flex-col"
+                className="min-w-[260px] sm:min-w-[290px] md:min-w-0 snap-center shrink-0 flex flex-col"
               >
                 <div className="w-full bg-[#141414] bg-dots-texture border border-[#262626] flex items-center justify-center p-6 sm:p-8 overflow-hidden">
                   <PhoneShot
@@ -258,7 +281,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         <div className="w-full h-px bg-[#262626] mb-16 sm:mb-24" />
 
-        {/* 5. How It Works Section */}
         {product.steps && (
           <section className="mb-20 sm:mb-28">
             <div className="mb-12">
@@ -266,13 +288,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 SETUP
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight uppercase">
-                From notebook to app in one afternoon
+                Live in one afternoon
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {product.steps.map((step, index) => (
-                <ScrollReveal key={index} delay={index * 0.1}>
+                <ScrollReveal key={index} delay={index * 0.08}>
                   <div className="h-full bg-[#141414] border border-[#262626] p-7 sm:p-8 flex flex-col justify-between">
                     <div>
                       <span className="font-mono-label text-xs text-[#A3E635] tracking-widest mb-4 block">
@@ -292,7 +314,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </section>
         )}
 
-        {/* 6. Download Block */}
         <section className="my-12">
           <ScrollReveal>
             <div className="bg-[#141414] border border-[#262626] p-8 sm:p-14 text-center">
@@ -303,16 +324,19 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 Run your gym from your phone.
               </h2>
               <p className="font-body text-base sm:text-lg text-[#A3A3A3] max-w-xl mx-auto mb-8 leading-relaxed">
-                Royal Gym is an Android app. Download the APK, activate it once, and it works forever with or without internet.
+                Download the APK, activate once, and run offline forever.
               </p>
-              <a
-                href={downloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[48px] px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs sm:text-sm font-bold tracking-widest hover:bg-white transition-colors focus-visible:outline-none rounded-full"
-              >
-                DOWNLOAD APK ↗
-              </a>
+              <MagneticButton>
+                <a
+                  href={downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs sm:text-sm font-bold tracking-widest hover:bg-white transition-colors rounded-full"
+                >
+                  <span>DOWNLOAD APK</span>
+                  <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+                </a>
+              </MagneticButton>
             </div>
           </ScrollReveal>
         </section>
@@ -320,18 +344,22 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     );
   }
 
-  // Classic fallback layout for other products (e.g. ARISE)
   return (
     <article className="max-w-6xl mx-auto px-6 sm:px-8 md:px-12 py-16 sm:py-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      />
+
       <div className="flex items-center justify-between mb-12 sm:mb-16">
         <Link
           href="/products"
-          className="nav-link font-mono-label text-xs sm:text-sm text-[#A3A3A3] hover:text-[#A3E635] transition-colors"
+          className="nav-link min-h-[44px] font-mono-label text-xs sm:text-sm text-[#A3A3A3] hover:text-[#A3E635] transition-colors"
         >
           ← ALL PRODUCTS
         </Link>
         <div className="flex items-center gap-3">
-          <span className="font-mono-label text-xs text-[#737373]">
+          <span className="font-mono-label text-xs text-[#8F8F8F]">
             {product.type}
           </span>
           <span className="font-mono-label text-xs px-2.5 py-0.5 bg-[#141414] border border-[#262626] text-[#A3E635]">
@@ -341,7 +369,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </div>
 
       <div className="mb-14 sm:mb-20">
-        <h1 className="font-heading text-6xl sm:text-8xl md:text-9xl font-bold text-white tracking-tighter uppercase mb-6">
+        <h1 className="font-heading text-[clamp(2.75rem,10vw,7.5rem)] leading-[0.95] font-bold text-white tracking-tighter uppercase mb-6 break-words">
           {product.name}
         </h1>
         <p className="font-body text-xl sm:text-2xl md:text-3xl text-[#A3A3A3] max-w-2xl font-light">
@@ -365,7 +393,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
 
         <div className="md:col-span-6 flex flex-col justify-center">
-          <ScrollReveal delay={0.1}>
+          <ScrollReveal delay={0.08}>
             <p className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest uppercase mb-4">
               FEATURES
             </p>
@@ -379,7 +407,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   key={index}
                   className="flex items-start gap-4 font-body text-base sm:text-lg text-[#D4D4D4] leading-relaxed"
                 >
-                  <span className="font-mono-label text-[#A3E635] text-base select-none pt-0.5">
+                  <span className="font-mono-label text-[#A3E635] text-base select-none pt-0.5" aria-hidden="true">
                     ✦
                   </span>
                   <span>{feature}</span>
@@ -391,19 +419,22 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               {product.isDownloadDisabled ? (
                 <button
                   disabled
-                  className="inline-flex items-center justify-center min-h-[48px] px-10 py-3.5 bg-[#1a1a1a] text-[#737373] border border-[#262626] font-mono-label text-xs sm:text-sm font-bold tracking-widest rounded-full cursor-not-allowed select-none"
+                  className="inline-flex items-center justify-center min-h-[48px] px-10 py-3.5 bg-[#1a1a1a] text-[#8F8F8F] border border-[#262626] font-mono-label text-xs sm:text-sm font-bold tracking-widest rounded-full cursor-not-allowed select-none"
                 >
                   {product.buttonText}
                 </button>
               ) : (
-                <a
-                  href={downloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center min-h-[48px] px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs sm:text-sm font-bold tracking-widest hover:bg-white transition-colors focus-visible:outline-none rounded-full"
-                >
-                  DOWNLOAD APK ↗
-                </a>
+                <MagneticButton>
+                  <a
+                    href={downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs sm:text-sm font-bold tracking-widest hover:bg-white transition-colors rounded-full"
+                  >
+                    <span>DOWNLOAD APK</span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+                  </a>
+                </MagneticButton>
               )}
             </div>
           </ScrollReveal>

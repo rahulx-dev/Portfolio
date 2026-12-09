@@ -54,13 +54,12 @@ export interface ProductItem {
 export const SITE_METADATA = {
   title: "Lucky — Android & Web App Developer",
   description:
-    "Android and web app developer based in Bokaro, India. I design and build complete digital products end to end — clean interfaces, solid engineering, and software that ships. Available for freelance projects and collaborations.",
+    "Android and web developer in Bokaro, India. I design, build, and ship apps end to end—clean interfaces, offline-first mobile apps, and fast web software.",
   url: "https://luckyxdev.me",
   author: "Lucky",
   displayName: "Lucky",
   handle: "luckyxdev",
   location: "Bokaro, India",
-  email: "code.rahulx@gmail.com",
   copyrightYear: "2026",
   socials: [
     {
@@ -74,38 +73,41 @@ export const SITE_METADATA = {
   ],
 };
 
+export const GYM_APK_URL =
+  "https://www.mediafire.com/file/50y7ny39wob8xui/Royal-Gym-Client-Release.apk/file";
+
 export const ABOUT_COPY =
-  "Web developer from Jharkhand, India. I design and build Android & web apps end to end and ship them.";
+  "Developer from Jharkhand, India. I build Android and web apps end to end—no bloat, just software that ships.";
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: "arise",
     slug: "arise",
     name: "ARISE",
-    tagline: "Gamified fitness + app blocker",
+    tagline: "Fitness tracker with workout-gated app blocking.",
     year: "2026",
     type: "MOBILE APP",
     metaStatus: "ACTIVE DEV",
     whatItIs: [
-      "A mobile app pairing physical fitness tracking with screen-time discipline.",
-      "Complete exercise goals to unlock restricted applications on your device.",
+      "Pairs daily workouts with screen-time discipline.",
+      "Complete exercise targets to unlock restricted apps on your phone.",
     ],
     builtWith: ["React Native", "TypeScript", "Tailwind CSS", "Expo", "SQLite"],
-    status: "Active development • Launching 2026",
+    status: "In development • Launching 2026",
   },
   {
     id: "gym-management",
     slug: "gym-management",
     name: "Gym Management",
-    tagline: "Android app for gyms: members, fee due dates, WhatsApp reminders.",
+    tagline: "Offline Android app for member dues and WhatsApp reminders.",
     year: "2026",
     type: "ANDROID APP",
-    metaStatus: "STABLE RELEASE",
+    metaStatus: "RELEASED",
     whatItIs: [
-      "Management app designed for gym owners to track members, automate monthly fee due dates, and send one-tap WhatsApp reminders.",
+      "Built for gym owners to track members, calculate monthly dues, and send one-tap WhatsApp reminders without spreadsheets.",
     ],
-    builtWith: ["React Native / Expo (Android)"],
-    status: "Android APK available for free download from the Products page.",
+    builtWith: ["React Native", "Expo", "SQLite", "TypeScript"],
+    status: "Android APK available for download.",
   },
 ];
 
@@ -118,119 +120,118 @@ export const PRODUCTS: ProductItem[] = [
     tag: "ANDROID APK",
     type: "ANDROID APP",
     metaStatus: "AVAILABLE",
-    downloadUrl:
-      "https://www.mediafire.com/file/4tzl2ifyeess725/app-release.apk/file",
+    downloadUrl: GYM_APK_URL,
     buttonText: "DOWNLOAD APK",
     intro:
-      "An offline-first Android app built to replace manual gym registers and spreadsheets. Track member dues, settle payments, generate digital receipts, and send WhatsApp reminders directly from your device.",
+      "Offline-first Android app that replaces gym registers. Track member dues, settle payments, share digital receipts, and send WhatsApp reminders on-device.",
     features: [
-      "Smart multi-month billing with advance rollovers",
-      "Instant fee settlement down to the rupee",
-      "Digital fee receipts with one-tap WhatsApp sharing",
-      "One-tap ready-made WhatsApp fee reminders",
-      "Real-time revenue analytics & monthly statements",
-      "100% offline, zero server, single-device lock",
+      "Multi-month billing with automatic advance rollovers",
+      "Instant UPI & cash fee settlement",
+      "Numbered digital receipts via WhatsApp",
+      "One-tap WhatsApp fee reminders",
+      "Live revenue & pending dues breakdown",
+      "100% offline with single-device activation",
     ],
     detailedFeatures: [
       {
         title: "Smart multi-month billing",
         description:
-          "1, 3 and 12 month plans with admission fee, custom rates and discounts. Advance payments roll into the next cycle automatically, so no fee month is ever lost or double-counted.",
+          "1, 3, and 12 month plans with admission fees and discounts. Advance payments roll into the next cycle automatically.",
       },
       {
         title: "Instant fee settlement",
         description:
-          "Record UPI or cash in two taps, including partial payments. The balance (baki) is tracked per member, per cycle, down to the rupee.",
+          "Record UPI or cash in two taps, including partial payments. Pending balances stay accurate to the rupee.",
       },
       {
         title: "Digital fee receipts",
         description:
-          "Every payment generates a numbered receipt slip with plan, amount, mode and balance. Share it on WhatsApp in one tap, or download and print it.",
+          "Generates a numbered slip with plan, amount, mode, and balance. Share on WhatsApp or print in one tap.",
       },
       {
         title: "One-tap WhatsApp reminders",
         description:
-          "Pending-fee members get a ready-made reminder message through WhatsApp. No typing, no awkward phone calls.",
+          "Send ready-made due reminders to pending members directly through WhatsApp—no manual typing.",
       },
       {
         title: "Real-time revenue analytics",
         description:
-          "Collected vs pending, settlement percentage, UPI vs cash split and monthly statements, computed live from the same records. Download a full statement whenever it is needed.",
+          "Live collected vs pending totals, UPI/cash split, and downloadable monthly statements straight from local records.",
       },
       {
-        title: "100% offline and private",
+        title: "100% offline & private",
         description:
-          "All data stays on the owner's phone. No server, no account, no subscription. An absent-month policy skips charging inactive members, and a one-time device activation keeps each copy locked to one gym.",
+          "Everything stays on your phone. Zero servers, zero monthly fees, with absent-month rules and device lock.",
       },
     ],
     highlights: [
-      { stat: "100%", label: "OFFLINE, NO SERVER" },
-      { stat: "0", label: "CLOUD FEES, EVER" },
-      { stat: "1 TAP", label: "WHATSAPP FEE REMINDERS" },
-      { stat: "2 MIN", label: "MEMBER SETUP TO FIRST RECEIPT" },
+      { stat: "100%", label: "OFFLINE ON-DEVICE" },
+      { stat: "₹0", label: "CLOUD FEES" },
+      { stat: "1 TAP", label: "WHATSAPP REMINDERS" },
+      { stat: "2 MIN", label: "DESK SETUP" },
     ],
     screenshots: [
       {
         src: "/gym/01-home-overview.jpg",
-        caption: "HOME - COLLECTED VS PENDING, LIVE",
-        alt: "Royal Gym app home screen showing collected and pending fees",
+        caption: "HOME — COLLECTED VS PENDING",
+        alt: "Royal Gym home dashboard showing collected and pending fees",
       },
       {
         src: "/gym/02-members-list.jpg",
-        caption: "MEMBERS - PAID AND PENDING FILTERS",
-        alt: "Royal Gym members list with paid and pending filters",
+        caption: "MEMBERS — PAID & PENDING FILTERS",
+        alt: "Royal Gym members list filtered by paid and pending fees",
       },
       {
         src: "/gym/03-member-details.jpg",
-        caption: "MEMBER PROFILE - PLAN, DUES, HISTORY",
-        alt: "Royal Gym member profile with plan, dues, and payment history",
+        caption: "PROFILE — PLAN, DUES & HISTORY",
+        alt: "Royal Gym member profile displaying active plan, dues, and payment history",
       },
       {
         src: "/gym/04-add-member.jpg",
-        caption: "ADD MEMBER - PLAN AND DISCOUNT IN ONE FLOW",
-        alt: "Royal Gym add member screen with plan selection and discount",
+        caption: "ADD MEMBER — PLANS & DISCOUNTS",
+        alt: "Royal Gym add member screen with plan and discount options",
       },
       {
         src: "/gym/05-payments.jpg",
-        caption: "PAYMENTS - UPI VS CASH, MONTHLY STATEMENT",
-        alt: "Royal Gym payments overview with UPI vs cash breakdown",
+        caption: "PAYMENTS — UPI VS CASH SPLIT",
+        alt: "Royal Gym payments overview showing UPI and cash breakdown",
       },
       {
         src: "/gym/06-fee-receipt.jpg",
-        caption: "DIGITAL RECEIPT - SHARE ON WHATSAPP",
-        alt: "Royal Gym digital fee receipt ready to share on WhatsApp",
+        caption: "RECEIPT — SHARE ON WHATSAPP",
+        alt: "Royal Gym digital receipt ready to share on WhatsApp",
       },
       {
         src: "/gym/07-settings.jpg",
-        caption: "SETTINGS - PLANS, POLICIES, BACKUP",
-        alt: "Royal Gym settings for plans, absent policies, and data backup",
+        caption: "SETTINGS — PLANS & BACKUP",
+        alt: "Royal Gym settings for fee plans, policies, and local backup",
       },
       {
         src: "/gym/08-welcome-setup.jpg",
-        caption: "FIRST RUN - YOUR GYM, YOUR PRICES",
-        alt: "Royal Gym initial setup screen for gym name and fee rates",
+        caption: "FIRST RUN — GYM & RATES",
+        alt: "Royal Gym onboarding screen to configure gym name and fee rates",
       },
       {
         src: "/gym/09-activation.jpg",
-        caption: "ACTIVATION - ONE DEVICE, ONE GYM",
-        alt: "Royal Gym one-time offline device activation screen",
+        caption: "ACTIVATION — SINGLE DEVICE LOCK",
+        alt: "Royal Gym offline one-time device activation screen",
       },
     ],
     steps: [
       {
         title: "Activate",
         description:
-          "Enter the one-time activation key. The app unlocks for this device only, fully offline.",
+          "Enter your one-time key to unlock the app for your device, offline.",
       },
       {
-        title: "Set up your gym",
+        title: "Set rates",
         description:
-          "Gym name, monthly fee and admission fee. Two minutes, once.",
+          "Add your gym name, monthly plan, and admission fee in two minutes.",
       },
       {
         title: "Run the desk",
         description:
-          "Add members, record fees, send reminders, share receipts. The notebook stays closed.",
+          "Track members, settle dues, share receipts, and retire the register.",
       },
     ],
   },
@@ -238,16 +239,16 @@ export const PRODUCTS: ProductItem[] = [
     id: "arise",
     slug: "arise",
     name: "ARISE",
-    tagline: "Gamified fitness app with OS-level app blocking.",
-    tag: "Free",
+    tagline: "Fitness app with OS-level app blocking.",
+    tag: "COMING SOON",
     type: "MOBILE APP",
     metaStatus: "IN DEVELOPMENT",
     isDownloadDisabled: true,
     buttonText: "APK COMING SOON",
     features: [
       "Workout-to-unlock app restriction engine",
-      "Streak-based habit building",
-      "Zero data collection, fully on-device",
+      "Streak-based daily habit tracking",
+      "100% on-device data privacy",
     ],
   },
 ];

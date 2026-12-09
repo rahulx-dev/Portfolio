@@ -6,6 +6,8 @@ import ContactFooter from "@/components/ContactFooter";
 import SmoothScroll from "@/components/SmoothScroll";
 import PageTransition from "@/components/PageTransition";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
+import CustomCursor from "@/components/CustomCursor";
+import { SITE_METADATA } from "@/lib/data";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -33,26 +35,24 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://luckyxdev.me"),
-  title: "Lucky — Android & Web App Developer",
-  description:
-    "Android and web app developer based in Bokaro, India. I design and build complete digital products end to end — clean interfaces, solid engineering, and software that ships. Available for freelance projects and collaborations.",
+  metadataBase: new URL(SITE_METADATA.url),
+  title: SITE_METADATA.title,
+  description: SITE_METADATA.description,
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
-    title: "Lucky — Android & Web App Developer",
-    description:
-      "Android and web app developer based in Bokaro, India. I design and build complete digital products end to end — clean interfaces, solid engineering, and software that ships. Available for freelance projects and collaborations.",
-    url: "https://luckyxdev.me",
+    title: SITE_METADATA.title,
+    description: SITE_METADATA.description,
+    url: SITE_METADATA.url,
     siteName: "LUCKYXDEV",
     images: [
       {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Lucky — Android & Web App Developer",
+        alt: SITE_METADATA.title,
       },
     ],
     locale: "en_US",
@@ -60,9 +60,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lucky — Android & Web App Developer",
-    description:
-      "Android and web app developer based in Bokaro, India. I design and build complete digital products end to end — clean interfaces, solid engineering, and software that ships. Available for freelance projects and collaborations.",
+    title: SITE_METADATA.title,
+    description: SITE_METADATA.description,
     images: ["/og.jpg"],
   },
   icons: {
@@ -86,6 +85,7 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-[#0A0A0A] text-[#F5F5F5] antialiased selection:bg-[#A3E635] selection:text-[#0A0A0A] overflow-x-hidden"
       >
         <div className="film-grain" aria-hidden="true" />
+        <CustomCursor />
         <ScrollProgressBar />
 
         <SmoothScroll>

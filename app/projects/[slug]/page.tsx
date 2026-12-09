@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ScrollReveal from "@/components/ScrollReveal";
 import PhoneShot from "@/components/PhoneShot";
-import { PROJECTS } from "@/lib/data";
+import MagneticButton from "@/components/MagneticButton";
+import { PROJECTS, GYM_APK_URL, SITE_METADATA } from "@/lib/data";
 
 interface ProjectPageProps {
   params: Promise<{
@@ -15,12 +16,12 @@ const PROJECT_META: Record<string, { title: string; description: string }> = {
   arise: {
     title: "ARISE — Gamified Fitness App | Lucky",
     description:
-      "ARISE turns workouts into a game — pose-detected reps, XP, quests and streaks, with app-blocking that keeps you focused. Designed and built by Lucky.",
+      "ARISE pairs daily workouts with OS-level app blocking to build focus and consistency. Built with React Native.",
   },
   "gym-management": {
-    title: "Gym Management — Member & Fee App for Gyms | Lucky",
+    title: "Gym Management Android App | Lucky",
     description:
-      "Gym Management replaces the gym owner's notebook — member records, automatic fee dues, payment receipts and one-tap WhatsApp reminders. Free Android APK download.",
+      "Offline Android app for gym owners—member records, automatic fee dues, digital receipts, and WhatsApp reminders.",
   },
 };
 
@@ -43,7 +44,7 @@ export async function generateMetadata({
     };
   }
 
-  const url = `https://luckyxdev.me/projects/${project.slug}`;
+  const url = `${SITE_METADATA.url}/projects/${project.slug}`;
 
   return {
     title: meta.title,
@@ -83,22 +84,49 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const meta = PROJECT_META[project.slug];
+  const softwareSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: project.name,
+    operatingSystem: "Android",
+    applicationCategory:
+      project.slug === "arise" ? "HealthApplication" : "BusinessApplication",
+    description: meta?.description || project.tagline,
+    url: `${SITE_METADATA.url}/projects/${project.slug}`,
+    author: {
+      "@type": "Person",
+      name: SITE_METADATA.author,
+      url: SITE_METADATA.url,
+    },
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "INR",
+    },
+  };
+
   return (
     <article className="max-w-6xl mx-auto px-6 sm:px-8 md:px-12 py-16 sm:py-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      />
+
       <div className="flex items-center justify-between mb-12 sm:mb-16">
         <Link
           href="/projects"
-          className="nav-link font-mono-label text-xs sm:text-sm text-[#A3A3A3] hover:text-[#A3E635] transition-colors"
+          className="nav-link min-h-[44px] font-mono-label text-xs sm:text-sm text-[#A3A3A3] hover:text-[#A3E635] transition-colors"
         >
           ← ALL PROJECTS
         </Link>
-        <span className="font-mono-label text-xs text-[#737373]">
+        <span className="font-mono-label text-xs text-[#8F8F8F]">
           {project.year} • {project.type}
         </span>
       </div>
 
       <div className="mb-14 sm:mb-20">
-        <h1 className="font-heading text-6xl sm:text-8xl md:text-9xl font-bold text-white tracking-tighter uppercase mb-6">
+        <h1 className="font-heading text-[clamp(2.5rem,9.5vw,7.5rem)] leading-[0.95] font-bold text-white tracking-tighter uppercase mb-6 break-words">
           {project.name}
         </h1>
         <p className="font-body text-xl sm:text-2xl md:text-3xl text-[#A3A3A3] max-w-2xl font-light">
@@ -107,14 +135,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         {project.slug === "gym-management" && (
           <div className="mt-8">
-            <a
-              href="https://www.mediafire.com/file/4tzl2ifyeess725/app-release.apk/file"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center min-h-[48px] px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-sm font-bold tracking-widest hover:bg-white transition-colors focus-visible:outline-none rounded-full"
-            >
-              DOWNLOAD APK ↗
-            </a>
+            <MagneticButton>
+              <a
+                href={GYM_APK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-3.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-sm font-bold tracking-widest hover:bg-white transition-colors rounded-full"
+              >
+                <span>DOWNLOAD APK</span>
+                <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+              </a>
+            </MagneticButton>
           </div>
         )}
       </div>
@@ -129,7 +160,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           {project.slug === "gym-management" ? (
             <PhoneShot
               src="/shots/gym-1.jpg"
-              alt="Gym Management app screen"
+              alt="Royal Gym Android app screen showing fee status"
               className="w-[220px] sm:w-[260px] md:w-[290px] h-[400px] sm:h-[480px] md:h-[530px]"
               priority
             />
@@ -144,7 +175,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       </ScrollReveal>
 
       <div className="border-t border-[#262626] pt-16 grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-16">
-        <ScrollReveal delay={0.1} className="md:col-span-1">
+        <ScrollReveal delay={0.08} className="md:col-span-1">
           <h2 className="font-mono-label text-xs text-[#A3E635] tracking-widest uppercase mb-4">
             WHAT IT IS
           </h2>
@@ -155,21 +186,21 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.2} className="md:col-span-1">
+        <ScrollReveal delay={0.16} className="md:col-span-1">
           <h2 className="font-mono-label text-xs text-[#A3E635] tracking-widest uppercase mb-4">
             BUILT WITH
           </h2>
           <ul className="font-mono-label text-sm text-[#D4D4D4] space-y-3">
             {project.builtWith.map((tech) => (
               <li key={tech} className="flex items-center gap-3">
-                <span className="text-[#A3E635] text-sm">•</span>
+                <span className="text-[#A3E635] text-sm" aria-hidden="true">•</span>
                 <span>{tech}</span>
               </li>
             ))}
           </ul>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.3} className="md:col-span-1">
+        <ScrollReveal delay={0.24} className="md:col-span-1">
           <h2 className="font-mono-label text-xs text-[#A3E635] tracking-widest uppercase mb-4">
             STATUS
           </h2>
@@ -177,14 +208,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {project.status}
           </p>
           {project.slug === "gym-management" && (
-            <a
-              href="https://www.mediafire.com/file/4tzl2ifyeess725/app-release.apk/file"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center min-h-[44px] px-8 py-2.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs font-bold tracking-wider hover:bg-white transition-colors rounded-full"
-            >
-              DOWNLOAD APK ↗
-            </a>
+            <MagneticButton>
+              <a
+                href={GYM_APK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-8 py-2.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs font-bold tracking-wider hover:bg-white transition-colors rounded-full"
+              >
+                <span>DOWNLOAD APK</span>
+                <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+              </a>
+            </MagneticButton>
           )}
         </ScrollReveal>
       </div>

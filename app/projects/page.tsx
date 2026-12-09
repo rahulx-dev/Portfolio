@@ -7,14 +7,14 @@ import { PROJECTS } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Projects | Lucky",
   description:
-    "Selected work by Lucky — production Android and web applications, designed and built end to end.",
+    "Selected Android and web apps built by Lucky—from offline-first gym management software to gamified fitness tools.",
   alternates: {
     canonical: "https://luckyxdev.me/projects",
   },
   openGraph: {
     title: "Projects | Lucky",
     description:
-      "Selected work by Lucky — production Android and web applications, designed and built end to end.",
+      "Selected Android and web apps built by Lucky—from offline-first gym management software to gamified fitness tools.",
     url: "https://luckyxdev.me/projects",
     siteName: "LUCKYXDEV",
     type: "website",
@@ -31,14 +31,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Projects | Lucky",
     description:
-      "Selected work by Lucky — production Android and web applications, designed and built end to end.",
+      "Selected Android and web apps built by Lucky—from offline-first gym management software to gamified fitness tools.",
     images: ["/og.jpg"],
   },
 };
 
 export default function ProjectsPage() {
   return (
-    <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 py-16 sm:py-24">
+    <section className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 py-16 sm:py-24">
       <div className="mb-6">
         <p className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest mb-4">
           SELECTED WORK
@@ -52,13 +52,13 @@ export default function ProjectsPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 mb-10">
         {PROJECTS.map((project, index) => (
-          <ScrollReveal key={project.id} delay={index * 0.1}>
+          <ScrollReveal key={project.id} delay={index * 0.08}>
             <Link
               href={`/projects/${project.slug}`}
-              className="group relative flex flex-col justify-between bg-[#141414] border border-[#262626] hover:border-[#A3E635] transition-all duration-300 p-8 sm:p-10 min-h-[500px] sm:min-h-[540px] overflow-hidden"
+              className="group relative flex flex-col justify-between bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:-translate-y-1 transition-all duration-300 p-8 sm:p-10 min-h-[500px] sm:min-h-[540px] overflow-hidden"
             >
               <div className="flex items-start justify-between mb-8">
-                <span className="font-mono-label text-xs text-[#737373] tracking-widest">
+                <span className="font-mono-label text-xs text-[#8F8F8F] tracking-widest">
                   {project.year} • {project.type}
                 </span>
                 <span className="font-mono-label text-xs px-2.5 py-0.5 bg-[#0A0A0A] border border-[#262626] text-[#A3E635]">
@@ -70,25 +70,26 @@ export default function ProjectsPage() {
                 {project.slug === "gym-management" ? (
                   <PhoneShot
                     src="/shots/gym-1.jpg"
-                    alt="Gym Management App Screenshot"
-                    className="w-[170px] sm:w-[190px] h-[300px] sm:h-[335px] group-hover:scale-[1.03] group-hover:rotate-1"
+                    alt="Royal Gym Android app screen showing collected and pending fees"
+                    className="w-[170px] sm:w-[190px] h-[300px] sm:h-[335px] group-hover:scale-[1.03]"
+                    priority
                   />
                 ) : (
                   <PhoneShot
                     teaserTitle="ARISE"
                     teaserSubtitle="IN DEVELOPMENT"
-                    className="w-[170px] sm:w-[190px] h-[300px] sm:h-[335px] group-hover:scale-[1.03] group-hover:rotate-1"
+                    className="w-[170px] sm:w-[190px] h-[300px] sm:h-[335px] group-hover:scale-[1.03]"
                   />
                 )}
               </div>
 
               <div>
-                <p className="font-mono-label text-[11px] text-[#737373] tracking-wider mb-2">
-                  {project.year} • {project.metaStatus}
-                </p>
                 <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white group-hover:text-[#A3E635] transition-colors mb-2 flex items-center justify-between">
                   <span>{project.name}</span>
-                  <span className="transition-transform duration-300 group-hover:translate-x-[6px] text-2xl sm:text-3xl">
+                  <span
+                    className="transition-transform duration-300 group-hover:translate-x-1.5 text-2xl sm:text-3xl"
+                    aria-hidden="true"
+                  >
                     →
                   </span>
                 </h2>
@@ -101,22 +102,25 @@ export default function ProjectsPage() {
         ))}
       </div>
 
-      <ScrollReveal delay={0.2}>
+      <ScrollReveal delay={0.15}>
         <a
           href="https://github.com/rahulx-dev"
           target="_blank"
           rel="noopener noreferrer"
-          className="group block bg-[#141414] border border-[#262626] hover:border-[#A3E635] transition-all duration-300 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+          className="group bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:-translate-y-1 transition-all duration-300 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
         >
           <div>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white group-hover:text-[#A3E635] transition-colors mb-2 flex items-center gap-3">
-              <span>More projects on GitHub</span>
-              <span className="transition-transform duration-300 group-hover:translate-x-[6px]">
+              <span>More on GitHub</span>
+              <span
+                className="transition-transform duration-300 group-hover:translate-x-1.5"
+                aria-hidden="true"
+              >
                 →
               </span>
             </h2>
-            <p className="font-body text-[#737373] text-sm sm:text-base">
-              Explore open-source repositories, experiments, and ongoing work on GitHub.
+            <p className="font-body text-[#8F8F8F] text-sm sm:text-base">
+              Open-source tools, experiments, and active builds.
             </p>
           </div>
           <span className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-[#0A0A0A] border border-[#262626] group-hover:border-[#A3E635] text-[#A3E635] font-mono-label text-xs font-bold tracking-wider rounded-full transition-colors self-start sm:self-auto">
@@ -124,6 +128,6 @@ export default function ProjectsPage() {
           </span>
         </a>
       </ScrollReveal>
-    </div>
+    </section>
   );
 }

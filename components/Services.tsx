@@ -1,54 +1,51 @@
 import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
+import SectionHeader from "./SectionHeader";
 
 const SERVICES = [
   {
     title: "Android Apps",
-    desc: "Complete Android apps from idea to a ready-to-install APK. Clean UI, offline-first where it matters. React Native and Expo.",
+    desc: "Idea to signed APK. Offline-first React Native apps.",
     points: [
-      "App UI + logic",
-      "APK or Play Store delivery",
-      "Source code included",
+      "UI, logic & local storage",
+      "APK or Play Store delivery + source code",
     ],
   },
   {
     title: "Web Apps",
-    desc: "Dashboards, tools and full-stack web apps with React, Next.js and Node. Fast, responsive, deployed live.",
+    desc: "Fast React and Next.js dashboards and full-stack tools.",
     points: [
-      "React / Next.js frontend",
-      "Node + database backend",
-      "Deployed on your domain",
+      "Next.js frontend + Node backend",
+      "Deployed live on your domain",
     ],
   },
   {
     title: "Business Websites",
-    desc: "Sharp websites for local businesses that turn visitors into WhatsApp enquiries.",
+    desc: "Sharp local business sites built for WhatsApp enquiries.",
     points: [
-      "Mobile-first design",
-      "WhatsApp + call buttons",
-      "Google-ready SEO basics",
+      "Mobile-first & SEO-ready",
+      "Direct WhatsApp + call actions",
     ],
   },
 ];
 
 export default function Services() {
   return (
-    <section className="py-24 sm:py-32 border-t border-[#262626] px-6 sm:px-8 md:px-12 max-w-7xl mx-auto">
-      <div className="mb-6">
-        <p className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest mb-3">
-          WHAT I CAN BUILD FOR YOU
-        </p>
-        <h2 className="font-heading text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white tracking-tight leading-none uppercase">
-          SERVICES
-        </h2>
-      </div>
-
-      <div className="w-full h-px bg-[#262626] mb-12 sm:mb-16" />
+    <section
+      aria-labelledby="services-heading"
+      className="py-24 sm:py-32 border-t border-[#262626] px-6 sm:px-8 md:px-12 max-w-7xl mx-auto"
+    >
+      <SectionHeader
+        id="services-heading"
+        number="03"
+        label="WHAT I BUILD"
+        title="SERVICES"
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {SERVICES.map((service, index) => (
-          <ScrollReveal key={service.title} delay={index * 0.1}>
-            <div className="group h-full bg-[#141414] border border-[#262626] hover:border-[#A3E635] transition-colors p-8 flex flex-col justify-between">
+          <ScrollReveal key={service.title} delay={index * 0.08}>
+            <div className="group h-full bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:-translate-y-1 transition-all duration-300 p-8 flex flex-col justify-between">
               <div>
                 <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-3">
                   {service.title}
@@ -60,9 +57,9 @@ export default function Services() {
                   {service.points.map((point) => (
                     <li
                       key={point}
-                      className="font-mono-label text-xs sm:text-[13px] text-[#D4D4D4] flex items-center gap-2.5"
+                      className="font-mono-label text-xs text-[#D4D4D4] flex items-center gap-2.5"
                     >
-                      <span className="text-[#A3E635]">✦</span>
+                      <span className="text-[#A3E635]" aria-hidden="true">✦</span>
                       <span>{point}</span>
                     </li>
                   ))}
@@ -71,10 +68,10 @@ export default function Services() {
 
               <Link
                 href="/#contact"
-                className="font-mono-label text-xs text-[#A3E635] hover:text-white transition-colors inline-flex items-center gap-2 pt-4 border-t border-[#262626]"
+                className="font-mono-label text-xs text-[#A3E635] hover:text-white transition-colors inline-flex items-center justify-between pt-4 border-t border-[#262626] min-h-[44px]"
               >
                 <span>Start a project</span>
-                <span>→</span>
+                <span className="transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">→</span>
               </Link>
             </div>
           </ScrollReveal>

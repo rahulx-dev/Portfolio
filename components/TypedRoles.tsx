@@ -19,7 +19,7 @@ export default function TypedRoles() {
     if (shouldReduceMotion) return;
 
     const currentRole = ROLES[roleIndex];
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout>;
 
     if (!isDeleting) {
       if (text.length < currentRole.length) {
@@ -31,16 +31,15 @@ export default function TypedRoles() {
           setIsDeleting(true);
         }, 1800);
       }
+    } else if (text.length > 0) {
+      timeout = setTimeout(() => {
+        setText(currentRole.slice(0, text.length - 1));
+      }, 35);
     } else {
-      if (text.length > 0) {
-        timeout = setTimeout(() => {
-          setText(currentRole.slice(0, text.length - 1));
-        }, 35);
-      } else {
+      timeout = setTimeout(() => {
         setIsDeleting(false);
         setRoleIndex((prev) => (prev + 1) % ROLES.length);
-        timeout = setTimeout(() => {}, 300);
-      }
+      }, 280);
     }
 
     return () => clearTimeout(timeout);
