@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ScrollReveal from "@/components/ScrollReveal";
 import PhoneShot from "@/components/PhoneShot";
 import DownloadApkButton from "@/components/DownloadApkButton";
+import ProductLiveBar from "@/components/ProductLiveBar";
 import ProductCommunity from "@/components/ProductCommunity";
 import { PRODUCTS, GYM_APK_URL, SITE_METADATA } from "@/lib/data";
 
@@ -183,6 +184,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
           </div>
         </section>
+
+        <ProductLiveBar slug={product.slug} />
 
         {product.highlights && (
           <ScrollReveal className="mb-20 sm:mb-28">
@@ -393,6 +396,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </div>
 
       <div className="w-full h-px bg-[#262626] mb-12 sm:mb-16" />
+
+      <ProductLiveBar slug={product.slug} />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-12 sm:gap-16 items-center">
         <div className="md:col-span-6 flex items-center justify-center">

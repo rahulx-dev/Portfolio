@@ -36,6 +36,20 @@ function formatDate(iso: string): string {
   }
 }
 
+function emitCommunitySync(slug: string, next: CommunityState) {
+  window.dispatchEvent(
+    new CustomEvent("product-community-synced", {
+      detail: {
+        slug,
+        totalDownloads: next.totalDownloads,
+        totalUsers: next.totalUsers,
+        reviewCount: next.reviewCount,
+        averageRating: next.averageRating,
+      },
+    })
+  );
+}
+
 function StarRow({
   value,
   onChange,
@@ -46,7 +60,11 @@ function StarRow({
   readonly?: boolean;
 }) {
   return (
-    <div className="inline-flex items-center gap-1" role={readonly ? undefined : "radiogroup"} aria-label="Star rating">
+    <div
+      className="inline-flex items-center gap-1"
+      role={readonly ? undefined : "radiogroup"}
+      aria-label="Star rating"
+    >
       {[1, 2, 3, 4, 5].map((star) => {
         const active = star <= value;
         if (readonly) {
@@ -116,13 +134,15 @@ export default function ProductCommunity({ slug }: { slug: string }) {
         if (!res.ok || !active) return;
         const json = await res.json();
         if (!active) return;
-        setData({
+        const next: CommunityState = {
           totalDownloads: typeof json.totalDownloads === "number" ? json.totalDownloads : 0,
           totalUsers: typeof json.totalUsers === "number" ? json.totalUsers : 0,
           reviewCount: typeof json.reviewCount === "number" ? json.reviewCount : 0,
           averageRating: typeof json.averageRating === "number" ? json.averageRating : null,
           reviews: Array.isArray(json.reviews) ? json.reviews : [],
-        });
+        };
+        setData(next);
+        emitCommunitySync(slug, next);
       } catch {
         // Keep UI graceful if offline
       } finally {
@@ -133,7 +153,9 @@ export default function ProductCommunity({ slug }: { slug: string }) {
     load();
 
     const onStatsUpdated = (e: Event) => {
-      const detail = (e as CustomEvent<{ slug: string; totalDownloads: number; totalUsers: number }>).detail;
+      const detail = (
+        e as CustomEvent<{ slug: string; totalDownloads: number; totalUsers: number }>
+      ).detail;
       if (detail && detail.slug === slug) {
         setData((prev) => ({
           ...prev,
@@ -148,7 +170,8 @@ export default function ProductCommunity({ slug }: { slug: string }) {
       if (detail && detail.slug === slug) {
         setData((prev) => ({
           ...prev,
-          totalDownloads: prev.totalDownloads !== null ? prev.totalDownloads + 1 : prev.totalDownloads,
+          totalDownloads:
+            prev.totalDownloads !== null ? prev.totalDownloads + 1 : prev.totalDownloads,
         }));
       }
     };
@@ -183,6 +206,7 @@ export default function ProductCommunity({ slug }: { slug: string }) {
       startedAtRef.current = Date.now();
     }
   }, [hasMyReview]);
+
   const trimmedCommentLen = comment.trim().length;
 
   const handleSubmit = async (e: FormEvent) => {
@@ -194,7 +218,10 @@ export default function ProductCommunity({ slug }: { slug: string }) {
       return;
     }
     if (trimmedCommentLen < MIN_COMMENT) {
-      setFormMsg({ type: "error", text: `Write at least ${MIN_COMMENT} characters for a genuine review.` });
+      setFormMsg({
+        type: "error",
+        text: `Write at least ${MIN_COMMENT} characters for a genuine review.`,
+      });
       return;
     }
 
@@ -222,14 +249,19 @@ export default function ProductCommunity({ slug }: { slug: string }) {
       setRating(5);
       startedAtRef.current = Date.now();
       setFormMsg({ type: "success", text: "Thanks! Your review is live." });
-      setData((prev) => ({
-        ...prev,
-        totalDownloads: typeof json.totalDownloads === "number" ? json.totalDownloads : prev.totalDownloads,
-        totalUsers: typeof json.totalUsers === "number" ? json.totalUsers : prev.totalUsers,
-        reviewCount: typeof json.reviewCount === "number" ? json.reviewCount : prev.reviewCount,
-        averageRating: typeof json.averageRating === "number" ? json.averageRating : prev.averageRating,
-        reviews: Array.isArray(json.reviews) ? json.reviews : prev.reviews,
-      }));
+      setData((prev) => {
+        const next: CommunityState = {
+          totalDownloads:
+            typeof json.totalDownloads === "number" ? json.totalDownloads : prev.totalDownloads,
+          totalUsers: typeof json.totalUsers === "number" ? json.totalUsers : prev.totalUsers,
+          reviewCount: typeof json.reviewCount === "number" ? json.reviewCount : prev.reviewCount,
+          averageRating:
+            typeof json.averageRating === "number" ? json.averageRating : prev.averageRating,
+          reviews: Array.isArray(json.reviews) ? json.reviews : prev.reviews,
+        };
+        emitCommunitySync(slug, next);
+        return next;
+      });
     } catch {
       setFormMsg({ type: "error", text: "Unable to post review right now." });
     } finally {
@@ -261,12 +293,17 @@ export default function ProductCommunity({ slug }: { slug: string }) {
         return;
       }
       setEditingId(null);
-      setData((prev) => ({
-        ...prev,
-        reviewCount: typeof json.reviewCount === "number" ? json.reviewCount : prev.reviewCount,
-        averageRating: typeof json.averageRating === "number" ? json.averageRating : prev.averageRating,
-        reviews: Array.isArray(json.reviews) ? json.reviews : prev.reviews,
-      }));
+      setData((prev) => {
+        const next: CommunityState = {
+          ...prev,
+          reviewCount: typeof json.reviewCount === "number" ? json.reviewCount : prev.reviewCount,
+          averageRating:
+            typeof json.averageRating === "number" ? json.averageRating : prev.averageRating,
+          reviews: Array.isArray(json.reviews) ? json.reviews : prev.reviews,
+        };
+        emitCommunitySync(slug, next);
+        return next;
+      });
     } catch {
       setActionError("Unable to update review right now.");
     } finally {
@@ -290,12 +327,17 @@ export default function ProductCommunity({ slug }: { slug: string }) {
       }
       setConfirmDeleteId(null);
       setEditingId(null);
-      setData((prev) => ({
-        ...prev,
-        reviewCount: typeof json.reviewCount === "number" ? json.reviewCount : prev.reviewCount,
-        averageRating: typeof json.averageRating === "number" ? json.averageRating : prev.averageRating,
-        reviews: Array.isArray(json.reviews) ? json.reviews : prev.reviews,
-      }));
+      setData((prev) => {
+        const next: CommunityState = {
+          ...prev,
+          reviewCount: typeof json.reviewCount === "number" ? json.reviewCount : prev.reviewCount,
+          averageRating:
+            typeof json.averageRating === "number" ? json.averageRating : null,
+          reviews: Array.isArray(json.reviews) ? json.reviews : prev.reviews,
+        };
+        emitCommunitySync(slug, next);
+        return next;
+      });
     } catch {
       setActionError("Unable to delete review right now.");
     } finally {
@@ -305,58 +347,19 @@ export default function ProductCommunity({ slug }: { slug: string }) {
 
   return (
     <section id="reviews" className="mb-20 sm:mb-28 scroll-mt-24">
-      {/* Real-time Stats Strip */}
-      <div className="mb-14">
-        <p className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest mb-4">
-          LIVE METRICS
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-          <div className="bg-[#141414] border border-[#262626] p-6">
-            <span className="font-mono-label text-[11px] text-[#8F8F8F] tracking-widest block mb-2">
-              TOTAL DOWNLOADS
-            </span>
-            <p className="font-heading text-3xl sm:text-4xl font-bold text-white tabular-nums">
-              {data.totalDownloads !== null ? data.totalDownloads : "—"}
-            </p>
-          </div>
-
-          <div className="bg-[#141414] border border-[#262626] p-6">
-            <span className="font-mono-label text-[11px] text-[#8F8F8F] tracking-widest block mb-2">
-              TOTAL USERS
-            </span>
-            <p className="font-heading text-3xl sm:text-4xl font-bold text-white tabular-nums">
-              {data.totalUsers !== null ? data.totalUsers : "—"}
-            </p>
-          </div>
-
-          <div className="bg-[#141414] border border-[#262626] p-6">
-            <span className="font-mono-label text-[11px] text-[#8F8F8F] tracking-widest block mb-2">
-              CUSTOMER REVIEWS
-            </span>
-            <p className="font-heading text-3xl sm:text-4xl font-bold text-[#A3E635] tabular-nums">
-              {data.averageRating !== null
-                ? `★ ${data.averageRating} (${data.reviewCount})`
-                : data.reviewCount}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Customer Reviews + Form */}
       <div className="mb-10">
         <p className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest mb-3">
           CUSTOMER REVIEWS
         </p>
         <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight uppercase mb-2">
-          Real user feedback
+          User reviews
         </h2>
         <p className="font-body text-sm sm:text-base text-[#A3A3A3]">
-          No login needed. One review per network, minimum 20 characters.
+          No login required. One review per network, minimum 20 characters.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
-        {/* Left: Write Review Box (or Your Review notice) */}
         <div className="lg:col-span-5 bg-[#141414] border border-[#262626] p-6 sm:p-8">
           {myReview ? (
             <div>
@@ -429,7 +432,11 @@ export default function ProductCommunity({ slug }: { slug: string }) {
                   </label>
                 </div>
                 <div className="mt-1.5 flex items-center justify-between font-mono-label text-[10px]">
-                  <span className={trimmedCommentLen >= MIN_COMMENT ? "text-[#A3E635]" : "text-[#8F8F8F]"}>
+                  <span
+                    className={
+                      trimmedCommentLen >= MIN_COMMENT ? "text-[#A3E635]" : "text-[#8F8F8F]"
+                    }
+                  >
                     {trimmedCommentLen}/{MIN_COMMENT} MIN CHARS
                   </span>
                   <span className="text-[#8F8F8F] tabular-nums">
@@ -464,10 +471,12 @@ export default function ProductCommunity({ slug }: { slug: string }) {
           )}
         </div>
 
-        {/* Right: Reviews List */}
         <div className="lg:col-span-7 space-y-4">
           {actionError && (
-            <p role="alert" className="font-body text-xs text-[#FCA5A5] bg-[#141414] border border-[#7F1D1D] p-3">
+            <p
+              role="alert"
+              className="font-body text-xs text-[#FCA5A5] bg-[#141414] border border-[#7F1D1D] p-3"
+            >
               {actionError}
             </p>
           )}
@@ -521,7 +530,9 @@ export default function ProductCommunity({ slug }: { slug: string }) {
                   {isEditing ? (
                     <div className="space-y-3 mt-4">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono-label text-[10px] text-[#8F8F8F]">UPDATE RATING</span>
+                        <span className="font-mono-label text-[10px] text-[#8F8F8F]">
+                          UPDATE RATING
+                        </span>
                         <StarRow value={editRating} onChange={setEditRating} />
                       </div>
                       <textarea

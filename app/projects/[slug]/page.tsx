@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import ScrollReveal from "@/components/ScrollReveal";
 import PhoneShot from "@/components/PhoneShot";
 import DownloadApkButton from "@/components/DownloadApkButton";
-import { PROJECTS, GYM_APK_URL, SITE_METADATA } from "@/lib/data";
+import ProductLiveBar from "@/components/ProductLiveBar";
+import ProductCommunity from "@/components/ProductCommunity";
+import { PROJECTS, PRODUCTS, GYM_APK_URL, SITE_METADATA } from "@/lib/data";
 
 interface ProjectPageProps {
   params: Promise<{
@@ -86,6 +88,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   }
 
   const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
+  const hasProductCommunity = PRODUCTS.some((p) => p.slug === project.slug);
 
   const meta = PROJECT_META[project.slug];
   const softwareSchema = {
@@ -144,6 +147,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       </div>
 
       <div className="w-full h-px bg-[#262626] mb-12 sm:mb-16" />
+
+      {hasProductCommunity && <ProductLiveBar slug={project.slug} />}
 
       <ScrollReveal className="mb-20 sm:mb-28">
         <div
@@ -205,6 +210,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           )}
         </ScrollReveal>
       </div>
+
+      {hasProductCommunity && (
+        <>
+          <div className="w-full h-px bg-[#262626] my-16 sm:my-24" />
+          <ProductCommunity slug={project.slug} />
+        </>
+      )}
 
       <div className="mt-20 sm:mt-24 pt-12 border-t border-[#262626]">
         <ScrollReveal>

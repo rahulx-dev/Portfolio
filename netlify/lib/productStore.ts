@@ -1,7 +1,8 @@
 import { getStore } from "@netlify/blobs";
 import { createHmac, randomUUID } from "crypto";
+import { PRODUCTS } from "../../lib/data";
 
-export const VALID_SLUGS = new Set(["gym-management", "arise"]);
+export const VALID_SLUGS = new Set(PRODUCTS.map((p) => p.slug));
 const DOWNLOAD_COOLDOWN_MS = 10_000;
 
 export interface StoredReview {
