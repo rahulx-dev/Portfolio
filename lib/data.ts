@@ -74,7 +74,7 @@ export const SITE_METADATA = {
 };
 
 export const GYM_APK_URL =
-  "https://www.mediafire.com/file/yb0jdp6n65jjut6/Royal-Gym-Client-Release.apk/file";
+  "https://www.mediafire.com/file/svirhpixqsnfnxj/final.apk/file";
 
 export const ABOUT_COPY =
   "Developer from Jharkhand, India. I build Android and web apps end to end no bloat, just software that ships.";
