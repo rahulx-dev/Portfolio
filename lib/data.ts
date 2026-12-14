@@ -74,7 +74,7 @@ export const SITE_METADATA = {
 };
 
 export const GYM_APK_URL =
-  "https://www.mediafire.com/file/svirhpixqsnfnxj/final.apk/file";
+  "https://www.mediafire.com/file/bdhzaa2wydgf70o/superfinal2.apk/file";
 
 export const ABOUT_COPY =
   "Developer from Jharkhand, India. I build Android and web apps end to end no bloat, just software that ships.";
