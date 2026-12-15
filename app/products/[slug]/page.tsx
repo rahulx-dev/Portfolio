@@ -6,7 +6,8 @@ import PhoneShot from "@/components/PhoneShot";
 import DownloadApkButton from "@/components/DownloadApkButton";
 import ProductLiveBar from "@/components/ProductLiveBar";
 import ProductCommunity from "@/components/ProductCommunity";
-import { PRODUCTS, GYM_APK_URL, SITE_METADATA } from "@/lib/data";
+import RoyalGymGuide from "@/components/RoyalGymGuide";
+import { PRODUCTS, GYM_APK_URL, GYM_INSTAGRAM_URL, SITE_METADATA } from "@/lib/data";
 
 interface ProductPageProps {
   params: Promise<{
@@ -139,12 +140,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         </div>
 
-        <section className="mb-20 sm:mb-28">
+        <section className="mb-14 sm:mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 items-center">
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <p className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest mb-4">
-                ANDROID APK • 100% OFFLINE
-              </p>
+              <div className="mb-4">
+                <span className="inline-block font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest mb-1.5">
+                  v1.0.8 • Universal Android APK
+                </span>
+                <p className="font-mono text-xs text-[#8F8F8F]">
+                  Supports all 32-bit &amp; 64-bit Android devices • 100% offline
+                </p>
+              </div>
 
               <h1 className="font-heading text-5xl sm:text-7xl md:text-8xl font-bold text-white tracking-tighter uppercase mb-4 leading-none">
                 {product.name}
@@ -159,7 +165,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
-                <DownloadApkButton slug={product.slug} href={downloadUrl} size="lg" />
+                <DownloadApkButton
+                  slug={product.slug}
+                  href={downloadUrl}
+                  label="Download / Update APK (v1.0.8)"
+                  size="lg"
+                />
 
                 <a
                   href="#screenshots"
@@ -168,6 +179,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   SEE SCREENS ↓
                 </a>
               </div>
+
+              <p className="font-mono text-xs text-[#8F8F8F] mt-3.5">
+                Direct Universal APK • Free Offline Gym Management
+              </p>
             </div>
 
             <div className="lg:col-span-5 flex items-center justify-center">
@@ -181,6 +196,101 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   />
                 </div>
               </ScrollReveal>
+            </div>
+          </div>
+
+          {/* Safe Update Callout + Device Activation Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mt-12 sm:mt-14">
+            <div className="bg-[#141414] border border-[#262626] border-l-2 border-l-[#A3E635] p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <span className="font-mono-label text-[11px] text-[#A3E635] tracking-widest block mb-2">
+                  HOW TO UPDATE SAFELY
+                </span>
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-4">
+                  Updating from an older version? Do NOT uninstall!
+                </h2>
+                <ol className="space-y-3 font-body text-sm sm:text-base text-[#D4D4D4] leading-relaxed">
+                  <li className="flex items-start gap-3">
+                    <span className="font-mono-label text-xs text-[#A3E635] pt-1 shrink-0">01</span>
+                    <span>
+                      First take a safety backup inside your old app:{" "}
+                      <code className="font-mono text-xs bg-[#0A0A0A] border border-[#262626] px-1.5 py-0.5 text-[#A3E635]">
+                        Settings → Export Full Backup (JSON)
+                      </code>
+                      .
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="font-mono-label text-xs text-[#A3E635] pt-1 shrink-0">02</span>
+                    <span>Do NOT delete/uninstall the old app from your phone.</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="font-mono-label text-xs text-[#A3E635] pt-1 shrink-0">03</span>
+                    <span>
+                      Download the v1.0.8 APK above and tap{" "}
+                      <strong className="text-white font-semibold">Update / Install</strong> directly
+                      over the existing app — all your members, receipts, photos, and activation
+                      remain safe.
+                    </span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div className="bg-[#141414] border border-[#262626] p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <span className="font-mono-label text-[11px] text-[#A3E635] tracking-widest block mb-2">
+                  DEVICE ACTIVATION
+                </span>
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-4">
+                  Activate once, run offline forever
+                </h2>
+                <ol className="space-y-3 font-body text-sm sm:text-base text-[#D4D4D4] leading-relaxed mb-6">
+                  <li className="flex items-start gap-3">
+                    <span className="font-mono-label text-xs text-[#A3E635] pt-1 shrink-0">01</span>
+                    <span>
+                      Install &amp; open Royal Gym v1.0.8. On the activation lock screen, copy your
+                      8-character <strong className="text-white font-semibold">Device Code</strong>{" "}
+                      (e.g., <code className="font-mono text-xs text-[#A3E635]">K7M4-9QX2</code>).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="font-mono-label text-xs text-[#A3E635] pt-1 shrink-0">02</span>
+                    <span>
+                      Message your Device Code to the developer on Instagram{" "}
+                      <a
+                        href={GYM_INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#A3E635] font-semibold hover:underline"
+                      >
+                        @npx_li
+                      </a>{" "}
+                      to receive your official{" "}
+                      <strong className="text-white font-semibold">Activation Key</strong>{" "}
+                      (<code className="font-mono text-xs text-[#A3E635]">XXXXX-XXXXX</code>).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="font-mono-label text-xs text-[#A3E635] pt-1 shrink-0">03</span>
+                    <span>
+                      Paste the Activation Key into the app and tap{" "}
+                      <strong className="text-white font-semibold">Activate App</strong> — works
+                      100% offline permanently on that device.
+                    </span>
+                  </li>
+                </ol>
+              </div>
+
+              <a
+                href={GYM_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-[#0A0A0A] border border-[#262626] hover:border-[#A3E635] text-white hover:text-[#A3E635] font-mono-label text-xs font-bold tracking-wider transition-colors rounded-full self-start"
+              >
+                <span>Get Activation Key on Instagram (@npx_li)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
@@ -311,11 +421,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </section>
         )}
 
+        <RoyalGymGuide />
+
         <section className="my-12">
           <ScrollReveal>
             <div className="bg-[#141414] border border-[#262626] p-8 sm:p-14 text-center">
               <span className="font-mono-label text-xs text-[#A3E635] tracking-widest mb-3 block">
-                GET STARTED
+                v1.0.8 • UNIVERSAL ANDROID APK
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight uppercase mb-4">
                 Run your gym from your phone.
@@ -323,7 +435,15 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <p className="font-body text-base sm:text-lg text-[#A3A3A3] max-w-xl mx-auto mb-8 leading-relaxed">
                 Download the APK, activate once, and run offline forever.
               </p>
-              <DownloadApkButton slug={product.slug} href={downloadUrl} size="lg" />
+              <DownloadApkButton
+                slug={product.slug}
+                href={downloadUrl}
+                label="Download / Update APK (v1.0.8)"
+                size="lg"
+              />
+              <p className="font-mono text-xs text-[#8F8F8F] mt-4">
+                Direct Universal APK • Free Offline Gym Management
+              </p>
             </div>
           </ScrollReveal>
         </section>
@@ -331,6 +451,29 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         <div className="w-full h-px bg-[#262626] my-16 sm:my-24" />
 
         <ProductCommunity slug={product.slug} />
+
+        <div className="bg-[#141414] border border-[#262626] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="font-body text-sm sm:text-base text-[#D4D4D4]">
+            Need an Activation Key or Help? Contact Developer on Instagram:{" "}
+            <a
+              href={GYM_INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#A3E635] font-semibold hover:underline"
+            >
+              @npx_li
+            </a>
+          </p>
+          <a
+            href={GYM_INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2 bg-[#0A0A0A] border border-[#262626] hover:border-[#A3E635] text-white hover:text-[#A3E635] font-mono-label text-xs font-bold tracking-wider rounded-full transition-colors shrink-0 self-start sm:self-auto"
+          >
+            <span>@npx_li</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
 
         <div className="mt-16 pt-12 border-t border-[#262626]">
           <ScrollReveal>

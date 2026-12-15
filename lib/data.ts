@@ -74,7 +74,9 @@ export const SITE_METADATA = {
 };
 
 export const GYM_APK_URL =
-  "https://www.mediafire.com/file/bdhzaa2wydgf70o/superfinal2.apk/file";
+  "https://www.mediafire.com/file/he2bza6i57nxqhi/Royal-Gym-v1.0.8-Universal.apk/file";
+
+export const GYM_INSTAGRAM_URL = "https://instagram.com/npx_li";
 
 export const ABOUT_COPY =
   "Developer from Jharkhand, India. I build Android and web apps end to end no bloat, just software that ships.";
@@ -117,11 +119,11 @@ export const PRODUCTS: ProductItem[] = [
     slug: "gym-management",
     name: "Royal Gym",
     tagline: "The register book is retired.",
-    tag: "ANDROID APK",
+    tag: "v1.0.8 APK",
     type: "ANDROID APP",
     metaStatus: "AVAILABLE",
     downloadUrl: GYM_APK_URL,
-    buttonText: "DOWNLOAD APK",
+    buttonText: "Download / Update APK (v1.0.8)",
     intro:
       "Offline-first Android app that replaces gym registers. Track member dues, settle payments, share digital receipts, and send WhatsApp reminders on-device.",
     features: [

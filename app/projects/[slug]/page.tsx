@@ -6,7 +6,7 @@ import PhoneShot from "@/components/PhoneShot";
 import DownloadApkButton from "@/components/DownloadApkButton";
 import ProductLiveBar from "@/components/ProductLiveBar";
 import ProductCommunity from "@/components/ProductCommunity";
-import { PROJECTS, PRODUCTS, GYM_APK_URL, SITE_METADATA } from "@/lib/data";
+import { PROJECTS, PRODUCTS, GYM_APK_URL, GYM_INSTAGRAM_URL, SITE_METADATA } from "@/lib/data";
 
 interface ProjectPageProps {
   params: Promise<{
@@ -141,7 +141,18 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         {project.slug === "gym-management" && (
           <div className="mt-8">
-            <DownloadApkButton slug="gym-management" href={GYM_APK_URL} size="lg" />
+            <p className="font-mono-label text-xs text-[#A3E635] tracking-widest mb-3">
+              v1.0.8 • Universal Android APK
+            </p>
+            <DownloadApkButton
+              slug="gym-management"
+              href={GYM_APK_URL}
+              label="Download / Update APK (v1.0.8)"
+              size="lg"
+            />
+            <p className="font-mono text-xs text-[#8F8F8F] mt-3">
+              Direct Universal APK • Free Offline Gym Management
+            </p>
           </div>
         )}
       </div>
@@ -206,7 +217,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {project.status}
           </p>
           {project.slug === "gym-management" && (
-            <DownloadApkButton slug="gym-management" href={GYM_APK_URL} size="md" />
+            <DownloadApkButton
+              slug="gym-management"
+              href={GYM_APK_URL}
+              label="Download / Update APK (v1.0.8)"
+              size="md"
+            />
           )}
         </ScrollReveal>
       </div>
@@ -216,6 +232,31 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <div className="w-full h-px bg-[#262626] my-16 sm:my-24" />
           <ProductCommunity slug={project.slug} />
         </>
+      )}
+
+      {project.slug === "gym-management" && (
+        <div className="bg-[#141414] border border-[#262626] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="font-body text-sm sm:text-base text-[#D4D4D4]">
+            Need an Activation Key or Help? Contact Developer on Instagram:{" "}
+            <a
+              href={GYM_INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#A3E635] font-semibold hover:underline"
+            >
+              @npx_li
+            </a>
+          </p>
+          <a
+            href={GYM_INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2 bg-[#0A0A0A] border border-[#262626] hover:border-[#A3E635] text-white hover:text-[#A3E635] font-mono-label text-xs font-bold tracking-wider rounded-full transition-colors shrink-0 self-start sm:self-auto"
+          >
+            <span>@npx_li</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       )}
 
       <div className="mt-20 sm:mt-24 pt-12 border-t border-[#262626]">
