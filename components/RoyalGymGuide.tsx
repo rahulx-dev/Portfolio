@@ -42,7 +42,7 @@ const GUIDE_STEPS: GuideStep[] = [
       {
         label: "Live Status Filters",
         detail:
-          "View live Active, Paid, Pending, and Due Soon counts at the top—tap any count to filter immediately.",
+          "View live Active, Paid, Pending, and Due Soon counts at the top. Tap any count to filter immediately.",
       },
       {
         label: "1-Tap Quick Pay",
@@ -89,7 +89,7 @@ const GUIDE_STEPS: GuideStep[] = [
       {
         label: "Swipe to Wipe + Undo",
         detail:
-          "Swipe the due/advance banner to clear accidental balances cleanly—protected by a 3-second Undo bar.",
+          "Swipe the due/advance banner to clear accidental balances cleanly, protected by a 3-second Undo bar.",
       },
       {
         label: "Waive & Archive",

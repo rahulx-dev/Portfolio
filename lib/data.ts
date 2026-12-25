@@ -149,7 +149,7 @@ export const PRODUCTS: ProductItem[] = [
       {
         title: "One-tap WhatsApp reminders",
         description:
-          "Send ready-made due reminders to pending members directly through WhatsApp—no manual typing.",
+          "Send ready-made due reminders to pending members directly through WhatsApp with no manual typing.",
       },
       {
         title: "Real-time revenue analytics",
