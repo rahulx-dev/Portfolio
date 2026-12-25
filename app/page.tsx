@@ -131,66 +131,74 @@ export default function HomePage() {
           actionLabel="VIEW ALL PRODUCTS →"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {PROJECTS.map((project, index) => (
-            <ScrollReveal key={project.id} delay={index * 0.08}>
-              <Link
-                href={`/products/${project.slug}`}
-                className="group relative flex flex-col justify-between bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:bg-[#181818] transition-colors duration-200 p-6 sm:p-8 h-full overflow-hidden"
-              >
-                <div className="flex items-start justify-between gap-3 mb-6">
-                  <span className="font-mono-label text-xs text-[#B5B5B5] tracking-widest">
-                    {project.slug === "arise" ? project.type : `${project.year} • ${project.type}`}
-                  </span>
-                  <span
-                    className={`font-mono-label text-xs px-2.5 py-1 border ${
-                      project.slug === "arise"
-                        ? "bg-[#1A1A1A] border-[#2E2E2E] text-[#C8C8C8]"
-                        : "bg-[#0A0A0A] border-[#262626] text-[#A3E635]"
-                    }`}
-                  >
-                    {project.metaStatus}
-                  </span>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {PROJECTS.map((project, index) => {
+            const matchedProduct = PRODUCTS.find((p) => p.slug === project.slug);
+            const heroShot = matchedProduct?.screenshots?.[0];
+            const isComingSoon = project.metaStatus === "COMING SOON";
 
-                <div className="w-full bg-[#141414] bg-dots-texture border border-[#262626] flex items-center justify-center p-6 mb-6 overflow-hidden min-h-[290px] sm:min-h-[320px]">
-                  {project.slug === "gym-management" ? (
-                    <PhoneShot
-                      src="/shots/gym-1.jpg"
-                      alt="Royal Gym Android app overview showing collected and pending fees"
-                      className="w-[165px] sm:w-[185px] h-[290px] sm:h-[325px] group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <PhoneShot
-                      teaserTitle="ARISE"
-                      teaserSubtitle="COMING SOON"
-                      className="w-[165px] sm:w-[185px] h-[290px] sm:h-[325px] group-hover:scale-[1.03]"
-                    />
-                  )}
-                </div>
-
-                <div>
-                  <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white group-hover:text-[#A3E635] transition-colors mb-2 flex items-center justify-between gap-3">
-                    <span>{project.name}</span>
-                    <span
-                      className="transition-transform duration-200 group-hover:translate-x-1 text-2xl"
-                      aria-hidden="true"
-                    >
-                      →
+            return (
+              <ScrollReveal key={project.id} delay={index * 0.08}>
+                <Link
+                  href={`/products/${project.slug}`}
+                  className="group relative flex flex-col justify-between bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:bg-[#181818] transition-colors duration-200 p-6 sm:p-7 h-full overflow-hidden"
+                >
+                  <div className="flex items-start justify-between gap-3 mb-6">
+                    <span className="font-mono-label text-xs text-[#B5B5B5] tracking-widest">
+                      {isComingSoon ? project.type : `${project.year} • ${project.type}`}
                     </span>
-                  </h3>
-                  <p className="font-body text-[#C8C8C8] text-sm sm:text-base leading-relaxed">
-                    {project.tagline}
-                  </p>
-                </div>
-              </Link>
-            </ScrollReveal>
-          ))}
+                    <span
+                      className={`font-mono-label text-xs px-2.5 py-1 border ${
+                        isComingSoon
+                          ? "bg-[#1A1A1A] border-[#2E2E2E] text-[#C8C8C8]"
+                          : "bg-[#0A0A0A] border-[#262626] text-[#A3E635]"
+                      }`}
+                    >
+                      {project.metaStatus}
+                    </span>
+                  </div>
+
+                  <div className="w-full bg-[#141414] bg-dots-texture border border-[#262626] flex items-center justify-center p-6 mb-6 overflow-hidden min-h-[290px] sm:min-h-[320px]">
+                    {heroShot ? (
+                      <PhoneShot
+                        src={heroShot.src}
+                        alt={heroShot.alt}
+                        className="w-[165px] sm:w-[180px] h-[290px] sm:h-[315px] group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <PhoneShot
+                        teaserTitle={project.name}
+                        teaserSubtitle="COMING SOON"
+                        className="w-[165px] sm:w-[180px] h-[290px] sm:h-[315px] group-hover:scale-[1.03]"
+                      />
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="font-heading text-2xl font-bold text-white group-hover:text-[#A3E635] transition-colors mb-2 flex items-center justify-between gap-3">
+                      <span>{project.name}</span>
+                      <span
+                        className="transition-transform duration-200 group-hover:translate-x-1 text-2xl"
+                        aria-hidden="true"
+                      >
+                        →
+                      </span>
+                    </h3>
+                    <p className="font-body text-[#C8C8C8] text-sm sm:text-base leading-relaxed">
+                      {project.tagline}
+                    </p>
+                  </div>
+                </Link>
+              </ScrollReveal>
+            );
+          })}
         </div>
 
         <div className="mt-8 border border-[#262626] divide-y divide-[#262626] bg-[#141414]">
           {PRODUCTS.map((product) => {
             const isComingSoon = Boolean(product.isDownloadDisabled);
+            const hasApk = Boolean(product.downloadUrl && !isComingSoon);
+            const thumb = product.screenshots?.[0];
             return (
               <div
                 key={product.id}
@@ -200,11 +208,11 @@ export default function HomePage() {
                   href={`/products/${product.slug}`}
                   className="flex items-start sm:items-center gap-4 min-w-0 flex-1"
                 >
-                  {product.slug === "gym-management" ? (
+                  {thumb ? (
                     <div className="w-14 h-14 rounded-lg overflow-hidden border border-[#2E2E2E] bg-[#0A0A0A] shrink-0">
                       <Image
-                        src="/gym/01-home-overview.jpg"
-                        alt="Royal Gym app thumbnail"
+                        src={thumb.src}
+                        alt={`${product.name} app thumbnail`}
                         width={56}
                         height={56}
                         className="w-full h-full object-cover object-top"
@@ -212,7 +220,9 @@ export default function HomePage() {
                     </div>
                   ) : (
                     <div className="w-14 h-14 rounded-lg border border-[#2E2E2E] bg-[#0A0A0A] flex items-center justify-center shrink-0">
-                      <span className="font-heading text-lg font-bold text-[#A3E635]">AR</span>
+                      <span className="font-heading text-lg font-bold text-[#A3E635]">
+                        {product.name.slice(0, 2).toUpperCase()}
+                      </span>
                     </div>
                   )}
 
@@ -232,9 +242,7 @@ export default function HomePage() {
                       </span>
                     </div>
                     <p className="font-body text-sm text-[#C8C8C8] line-clamp-1">
-                      {product.slug === "gym-management"
-                        ? "Offline Android app for member dues, digital receipts, and WhatsApp reminders."
-                        : "Fitness app pairing daily exercise targets with OS-level app blocking."}
+                      {product.intro || product.tagline}
                     </p>
                   </div>
                 </Link>
@@ -255,10 +263,10 @@ export default function HomePage() {
                     <MagneticButton>
                       <Link
                         href={`/products/${product.slug}`}
-                        aria-label={`Get ${product.name}`}
+                        aria-label={`Open ${product.name}`}
                         className="inline-flex items-center justify-center min-h-[44px] px-6 py-2 bg-[#A3E635] hover:bg-white text-[#0A0A0A] font-mono-label text-xs font-bold tracking-wider transition-colors rounded-full"
                       >
-                        GET APK ↗
+                        {hasApk ? "GET APK ↗" : "VIEW APP ↗"}
                       </Link>
                     </MagneticButton>
                   )}

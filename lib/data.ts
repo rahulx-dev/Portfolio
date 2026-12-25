@@ -44,6 +44,8 @@ export interface ProductItem {
   isDownloadDisabled?: boolean;
   buttonText: string;
   intro?: string;
+  featuresHeading?: string;
+  stepsHeading?: string;
   features: string[];
   detailedFeatures?: ProductFeature[];
   screenshots?: ScreenshotItem[];
@@ -72,6 +74,9 @@ export const SITE_METADATA = {
 export const GYM_APK_URL =
   "https://www.mediafire.com/file/3i695ruohq287rf/RoyalGym-v1.0.9-release.apk/file";
 
+export const SANDIP_CHICKEN_APK_URL =
+  "https://www.mediafire.com/file/p443v6j2w52a5ft/app-release.apk/file";
+
 export const GYM_INSTAGRAM_URL = "https://instagram.com/npx_li";
 
 export const ABOUT_COPY =
@@ -91,6 +96,21 @@ export const PROJECTS: ProjectItem[] = [
     ],
     builtWith: ["React Native", "Expo", "SQLite", "TypeScript"],
     status: "Android APK v1.0.9 available for download.",
+  },
+  {
+    id: "sandip-chicken",
+    slug: "sandip-chicken",
+    name: "Sandip Chicken",
+    tagline: "Offline credit ledger for poultry retail.",
+    year: "2026",
+    type: "ANDROID APP",
+    metaStatus: "RELEASED",
+    whatItIs: [
+      "Offline-first Android ledger built for poultry retail counters.",
+      "Record cash, UPI, and kg credit sales, track balances, and send WhatsApp reminders on-device.",
+    ],
+    builtWith: ["React Native", "Expo", "SQLite", "TypeScript"],
+    status: "Android APK v1.0.5 available for download.",
   },
   {
     id: "arise",
@@ -230,6 +250,116 @@ export const PRODUCTS: ProductItem[] = [
         title: "Run the desk",
         description:
           "Track members, settle dues, share receipts, and retire the register.",
+      },
+    ],
+  },
+  {
+    id: "sandip-chicken",
+    slug: "sandip-chicken",
+    name: "Sandip Chicken",
+    tagline: "Zero paper khata. Built for the counter.",
+    tag: "v1.0.5 APK",
+    type: "ANDROID APP",
+    metaStatus: "AVAILABLE",
+    downloadUrl: SANDIP_CHICKEN_APK_URL,
+    buttonText: "Download APK (v1.0.5)",
+    intro:
+      "Offline credit ledger for poultry retail. Log cash, UPI, and kg credit sales in seconds, send WhatsApp due reminders, and back up safely offline.",
+    featuresHeading: "Built for poultry retail.",
+    stepsHeading: "Ready in 2 minutes",
+    features: [
+      "Daily Sale counter flow (250g to 2kg presets)",
+      "Weight-based credit entries in kg or g",
+      "Whole-rupee rounding with exact paise math",
+      "Instant customer search by name or mobile",
+      "One-tap WhatsApp due reminders",
+      "Password-encrypted offline ledger backups",
+    ],
+    detailedFeatures: [
+      {
+        title: "Daily Sale Flow",
+        description:
+          "Log Cash, UPI, or Due orders in under 3 taps using 250g to 2kg quick weight chips.",
+      },
+      {
+        title: "Credit by Weight",
+        description:
+          "Select saved Rs/kg rates, enter kg or grams, and accept partial upfront cash or UPI.",
+      },
+      {
+        title: "Whole-Rupee Math",
+        description:
+          "Calculates kg rates in paise and rounds balances cleanly to whole rupees.",
+      },
+      {
+        title: "Customer Statements",
+        description:
+          "Search by name or mobile, filter active credit accounts, and review dated slips.",
+      },
+      {
+        title: "WhatsApp Reminders",
+        description:
+          "Send pre-filled payment reminders with Outstanding Balance and UPI ID in one tap.",
+      },
+      {
+        title: "Encrypted Backups",
+        description:
+          "Zero servers. Export password-protected backups anytime and restore on a new phone.",
+      },
+    ],
+    highlights: [
+      { stat: "100%", label: "OFFLINE SQLITE" },
+      { stat: "3 TAPS", label: "COUNTER ENTRY" },
+      { stat: "AES", label: "ENCRYPTED BACKUP" },
+      { stat: "1 TAP", label: "WHATSAPP REMINDER" },
+    ],
+    screenshots: [
+      {
+        src: "/sandip/01-dashboard.png",
+        caption: "DASHBOARD: OUTSTANDING & ACTIVITY",
+        alt: "Sandip Chicken dashboard showing total outstanding balance, today credit, and recent activity",
+      },
+      {
+        src: "/sandip/02-daily-sale.png",
+        caption: "DAILY SALE: WEIGHT & PAID OR DUE",
+        alt: "Sandip Chicken daily sale screen with weight chips and Paid or Due actions",
+      },
+      {
+        src: "/sandip/03-credit-sale.png",
+        caption: "CREDIT SALE: KG RATE & PARTIAL PAY",
+        alt: "Sandip Chicken new credit sale screen with kg or gram rate calculation",
+      },
+      {
+        src: "/sandip/04-customers.png",
+        caption: "CUSTOMERS: SEARCH & CREDIT FILTER",
+        alt: "Sandip Chicken customers directory filtered by all and on-credit balances",
+      },
+      {
+        src: "/sandip/05-statement.png",
+        caption: "STATEMENT: BALANCES & WHATSAPP",
+        alt: "Sandip Chicken customer statement with outstanding balance and WhatsApp reminder",
+      },
+      {
+        src: "/sandip/06-settings.png",
+        caption: "SETTINGS: RATES & ENCRYPTED BACKUP",
+        alt: "Sandip Chicken settings for products, daily rates, and encrypted backup restore",
+      },
+    ],
+    steps: [
+      {
+        title: "Set daily rates",
+        description:
+          "Add products and Rs/kg rates in Settings once.",
+      },
+      {
+        title: "Log sales fast",
+        description:
+          "Record cash, UPI, or credit sales by weight in 3 taps.",
+      },
+      {
+        title: "Collect & back up",
+        description:
+          "Send WhatsApp due reminders and keep encrypted backups safe.",
       },
     ],
   },

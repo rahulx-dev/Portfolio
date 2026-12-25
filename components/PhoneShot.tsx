@@ -8,6 +8,7 @@ interface PhoneShotProps {
   className?: string;
   priority?: boolean;
   sizes?: string;
+  fit?: "cover" | "contain";
 }
 
 export default function PhoneShot({
@@ -18,6 +19,7 @@ export default function PhoneShot({
   className = "",
   priority = false,
   sizes = "(max-width: 640px) 190px, (max-width: 768px) 220px, 280px",
+  fit = "cover",
 }: PhoneShotProps) {
   return (
     <div
@@ -39,7 +41,7 @@ export default function PhoneShot({
             sizes={sizes}
             priority={priority}
             loading={priority ? "eager" : "lazy"}
-            className="object-cover object-top select-none pointer-events-none"
+            className={`${fit === "contain" ? "object-contain" : "object-cover object-top"} select-none pointer-events-none`}
           />
         ) : (
           <div className="w-full h-full bg-[#0E0E0E] flex flex-col justify-between p-4 pt-8 text-left select-none">

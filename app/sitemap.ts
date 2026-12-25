@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/products",
     "/products/gym-management",
+    "/products/sandip-chicken",
     "/products/arise",
   ];
 

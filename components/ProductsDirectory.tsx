@@ -6,12 +6,15 @@ import type { ProductItem } from "@/lib/data";
 
 export default function ProductsDirectory({ products }: { products: ProductItem[] }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
       {products.map((product, index) => {
         const isComingSoon = Boolean(product.isDownloadDisabled);
+        const hasApk = Boolean(product.downloadUrl && !isComingSoon);
+        const heroShot = product.screenshots?.[0];
+
         return (
           <ScrollReveal key={product.id} delay={index * 0.08}>
-            <div className="group relative bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:bg-[#181818] transition-colors duration-200 p-7 sm:p-9 flex flex-col justify-between h-full overflow-hidden">
+            <div className="group relative bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:bg-[#181818] transition-colors duration-200 p-7 sm:p-8 flex flex-col justify-between h-full overflow-hidden">
               <div className="flex items-start justify-between gap-3 mb-6">
                 <span className="font-mono-label text-xs text-[#B5B5B5] tracking-widest">
                   {product.type}
@@ -27,19 +30,19 @@ export default function ProductsDirectory({ products }: { products: ProductItem[
                 </span>
               </div>
 
-              <div className="w-full bg-[#141414] bg-dots-texture border border-[#262626] flex items-center justify-center p-6 sm:p-8 mb-6 overflow-hidden min-h-[290px] sm:min-h-[320px]">
-                {product.slug === "gym-management" ? (
+              <div className="w-full bg-[#141414] bg-dots-texture border border-[#262626] flex items-center justify-center p-6 sm:p-7 mb-6 overflow-hidden min-h-[290px] sm:min-h-[320px]">
+                {heroShot ? (
                   <PhoneShot
-                    src="/shots/gym-1.jpg"
-                    alt="Royal Gym Android app screen showing collected and pending fees"
-                    className="w-[165px] sm:w-[185px] h-[290px] sm:h-[325px] group-hover:scale-[1.03]"
-                    priority
+                    src={heroShot.src}
+                    alt={heroShot.alt}
+                    className="w-[165px] sm:w-[180px] h-[290px] sm:h-[315px] group-hover:scale-[1.03]"
+                    priority={index === 0}
                   />
                 ) : (
                   <PhoneShot
-                    teaserTitle="ARISE"
+                    teaserTitle={product.name}
                     teaserSubtitle="COMING SOON"
-                    className="w-[165px] sm:w-[185px] h-[290px] sm:h-[325px] group-hover:scale-[1.03]"
+                    className="w-[165px] sm:w-[180px] h-[290px] sm:h-[315px] group-hover:scale-[1.03]"
                   />
                 )}
               </div>
@@ -78,7 +81,7 @@ export default function ProductsDirectory({ products }: { products: ProductItem[
                           aria-label={`Open ${product.name} product page`}
                           className="inline-flex items-center justify-center min-h-[44px] px-7 py-2.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs sm:text-sm font-bold tracking-wider hover:bg-white transition-colors rounded-full"
                         >
-                          GET APK ↗
+                          {hasApk ? "GET APK ↗" : "VIEW APP ↗"}
                         </Link>
                       </MagneticButton>
                       <Link
