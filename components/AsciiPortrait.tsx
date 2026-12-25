@@ -136,7 +136,7 @@ export default function AsciiPortrait({
   if (failed) {
     return (
       <div className={className} style={{ background: BG, color: "#A3E635", fontFamily: "monospace", padding: "2rem", textAlign: "center" }}>
-        ASCII PORTRAIT — add the photo at public/portrait.jpg
+        ASCII PORTRAIT: add the photo at public/portrait.jpg
       </div>
     );
   }

@@ -3,7 +3,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import MagneticButton from "@/components/MagneticButton";
 
 export const metadata = {
-  title: "404 — Page Not Found | Lucky",
+  title: "404: Page Not Found | LUCKYXDEV",
   description: "This page could not be found on luckyxdev.me.",
 };
 

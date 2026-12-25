@@ -52,9 +52,9 @@ export interface ProductItem {
 }
 
 export const SITE_METADATA = {
-  title: "Lucky - LUCKYXDEV | Android & Web App Developer",
+  title: "Lucky, LUCKYXDEV | Android & Web App Developer",
   description:
-    "LUCKYXDEV - Lucky builds Android and web apps people actually use. Clean, fast and shipped end to end.",
+    "LUCKYXDEV: Lucky builds Android and web apps people actually use. Clean, fast and shipped end to end.",
   url: "https://luckyxdev.me",
   author: "Lucky",
   displayName: "Lucky",
@@ -75,7 +75,7 @@ export const GYM_APK_URL =
 export const GYM_INSTAGRAM_URL = "https://instagram.com/npx_li";
 
 export const ABOUT_COPY =
-  "Developer from Jharkhand, India. I build Android and web apps end to end — no bloat, just software that ships.";
+  "Developer from Jharkhand, India. I build Android and web apps end to end. No bloat, just software that ships.";
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -171,47 +171,47 @@ export const PRODUCTS: ProductItem[] = [
     screenshots: [
       {
         src: "/gym/01-home-overview.jpg",
-        caption: "HOME — COLLECTED VS PENDING",
+        caption: "HOME: COLLECTED VS PENDING",
         alt: "Royal Gym home dashboard showing collected and pending fees",
       },
       {
         src: "/gym/02-members-list.jpg",
-        caption: "MEMBERS — PAID & PENDING FILTERS",
+        caption: "MEMBERS: PAID & PENDING FILTERS",
         alt: "Royal Gym members list filtered by paid and pending fees",
       },
       {
         src: "/gym/03-member-details.jpg",
-        caption: "PROFILE — PLAN, DUES & HISTORY",
+        caption: "PROFILE: PLAN, DUES & HISTORY",
         alt: "Royal Gym member profile displaying active plan, dues, and payment history",
       },
       {
         src: "/gym/04-add-member.jpg",
-        caption: "ADD MEMBER — PLANS & DISCOUNTS",
+        caption: "ADD MEMBER: PLANS & DISCOUNTS",
         alt: "Royal Gym add member screen with plan and discount options",
       },
       {
         src: "/gym/05-payments.jpg",
-        caption: "PAYMENTS — UPI VS CASH SPLIT",
+        caption: "PAYMENTS: UPI VS CASH SPLIT",
         alt: "Royal Gym payments overview showing UPI and cash breakdown",
       },
       {
         src: "/gym/06-fee-receipt.jpg",
-        caption: "RECEIPT — SHARE ON WHATSAPP",
+        caption: "RECEIPT: SHARE ON WHATSAPP",
         alt: "Royal Gym digital receipt ready to share on WhatsApp",
       },
       {
         src: "/gym/07-settings.jpg",
-        caption: "SETTINGS — PLANS & BACKUP",
+        caption: "SETTINGS: PLANS & BACKUP",
         alt: "Royal Gym settings for fee plans, policies, and local backup",
       },
       {
         src: "/gym/08-welcome-setup.jpg",
-        caption: "FIRST RUN — GYM & RATES",
+        caption: "FIRST RUN: GYM & RATES",
         alt: "Royal Gym onboarding screen to configure gym name and fee rates",
       },
       {
         src: "/gym/09-activation.jpg",
-        caption: "ACTIVATION — SINGLE DEVICE LOCK",
+        caption: "ACTIVATION: SINGLE DEVICE LOCK",
         alt: "Royal Gym offline one-time device activation screen",
       },
     ],

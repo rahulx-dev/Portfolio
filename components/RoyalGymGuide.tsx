@@ -14,7 +14,7 @@ const GUIDE_STEPS: GuideStep[] = [
   {
     num: "01",
     tab: "Settings Setup",
-    title: "Step 1 — Initial Setup (Settings)",
+    title: "Step 1: Initial Setup (Settings)",
     summary: "Configure your gym identity, plans, and reminder defaults once.",
     points: [
       {
@@ -36,7 +36,7 @@ const GUIDE_STEPS: GuideStep[] = [
   {
     num: "02",
     tab: "Dashboard",
-    title: "Step 2 — Daily Dashboard (Home)",
+    title: "Step 2: Daily Dashboard (Home)",
     summary: "Track daily fee status and collect dues without leaving Home.",
     points: [
       {
@@ -58,7 +58,7 @@ const GUIDE_STEPS: GuideStep[] = [
   {
     num: "03",
     tab: "Members",
-    title: "Step 3 — Members & Smart Discounts (Members)",
+    title: "Step 3: Members & Smart Discounts (Members)",
     summary: "Fast member enrollment, transparent discounts, and quick swipe actions.",
     points: [
       {
@@ -79,7 +79,7 @@ const GUIDE_STEPS: GuideStep[] = [
   {
     num: "04",
     tab: "Profile Actions",
-    title: "Step 4 — Member Profile Actions",
+    title: "Step 4: Member Profile Actions",
     summary: "Handle fee settlements, waivers, and inactive members cleanly.",
     points: [
       {
@@ -101,7 +101,7 @@ const GUIDE_STEPS: GuideStep[] = [
   {
     num: "05",
     tab: "Payments & Slips",
-    title: "Step 5 — Payments, Detailed Slips & Refunds (Payments)",
+    title: "Step 5: Payments, Detailed Slips & Refunds (Payments)",
     summary: "Itemized thermal-style receipts, monthly statements, and clean refunds.",
     points: [
       {
@@ -123,7 +123,7 @@ const GUIDE_STEPS: GuideStep[] = [
   {
     num: "06",
     tab: "Backups",
-    title: "Step 6 — Data Safety & Backups (Settings)",
+    title: "Step 6: Data Safety & Backups (Settings)",
     summary: "Keep local records backed up and transfer cleanly to a new phone.",
     points: [
       {

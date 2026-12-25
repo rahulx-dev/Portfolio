@@ -16,12 +16,12 @@ interface ProductPageProps {
 
 const PRODUCT_META: Record<string, { title: string; description: string }> = {
   arise: {
-    title: "ARISE — Coming Soon | LUCKYXDEV",
+    title: "ARISE: Coming Soon | LUCKYXDEV",
     description:
       "ARISE pairs daily workouts with OS-level app blocking to build focus and consistency. Android app in development.",
   },
   "gym-management": {
-    title: "Royal Gym — Offline Android Gym App | LUCKYXDEV",
+    title: "Royal Gym: Offline Android Gym App | LUCKYXDEV",
     description:
       "Offline-first Android app replacing gym registers. Track dues, settle fees, generate receipts, and send WhatsApp reminders.",
   },
@@ -229,7 +229,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <span>
                       Download the v1.0.9 APK above and tap{" "}
                       <strong className="text-white font-semibold">Update / Install</strong> directly
-                      over the existing app — all your members, receipts, photos, and activation
+                      over the existing app. All your members, receipts, photos, and activation
                       remain safe.
                     </span>
                   </li>
@@ -275,7 +275,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <span className="font-mono-label text-xs text-[#A3E635] pt-1 shrink-0">03</span>
                     <span>
                       Paste the Activation Key into the app and tap{" "}
-                      <strong className="text-white font-semibold">Activate App</strong> — works
+                      <strong className="text-white font-semibold">Activate App</strong>. Works
                       100% offline permanently on that device.
                     </span>
                   </li>

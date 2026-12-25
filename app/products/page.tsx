@@ -6,14 +6,14 @@ import { PRODUCTS } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Products | LUCKYXDEV",
   description:
-    "Android and web apps built by Lucky — offline-first mobile tools and software shipped end to end.",
+    "Android and web apps built by Lucky. Offline-first mobile tools and software shipped end to end.",
   alternates: {
     canonical: "https://luckyxdev.me/products",
   },
   openGraph: {
     title: "Products | LUCKYXDEV",
     description:
-      "Android and web apps built by Lucky — offline-first mobile tools and software shipped end to end.",
+      "Android and web apps built by Lucky. Offline-first mobile tools and software shipped end to end.",
     url: "https://luckyxdev.me/products",
     siteName: "LUCKYXDEV",
     type: "website",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Products | LUCKYXDEV",
     description:
-      "Android and web apps built by Lucky — offline-first mobile tools and software shipped end to end.",
+      "Android and web apps built by Lucky. Offline-first mobile tools and software shipped end to end.",
     images: ["/og.jpg"],
   },
 };
