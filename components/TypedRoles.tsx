@@ -12,38 +12,25 @@ const ROLES = [
 export default function TypedRoles() {
   const shouldReduceMotion = useReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
-  const [text, setText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [fading, setFading] = useState(false);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
 
-    const currentRole = ROLES[roleIndex];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!isDeleting) {
-      if (text.length < currentRole.length) {
-        timeout = setTimeout(() => {
-          setText(currentRole.slice(0, text.length + 1));
-        }, 70);
-      } else {
-        timeout = setTimeout(() => {
-          setIsDeleting(true);
-        }, 1800);
-      }
-    } else if (text.length > 0) {
-      timeout = setTimeout(() => {
-        setText(currentRole.slice(0, text.length - 1));
-      }, 35);
-    } else {
-      timeout = setTimeout(() => {
-        setIsDeleting(false);
+    let fadeTimer: ReturnType<typeof setTimeout>;
+    const interval = setInterval(() => {
+      setFading(true);
+      fadeTimer = setTimeout(() => {
         setRoleIndex((prev) => (prev + 1) % ROLES.length);
-      }, 280);
-    }
+        setFading(false);
+      }, 220);
+    }, 2800);
 
-    return () => clearTimeout(timeout);
-  }, [text, isDeleting, roleIndex, shouldReduceMotion]);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(fadeTimer);
+    };
+  }, [shouldReduceMotion]);
 
   if (shouldReduceMotion) {
     return (
@@ -56,13 +43,15 @@ export default function TypedRoles() {
   return (
     <div
       className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest uppercase flex items-center min-h-[24px]"
-      aria-label="Current role"
+      aria-label="Role"
     >
-      <span>{text}</span>
       <span
-        className="inline-block w-2 h-3.5 bg-[#A3E635] ml-1.5 animate-pulse"
-        aria-hidden="true"
-      />
+        className={`inline-block transition-all duration-200 ease-out ${
+          fading ? "opacity-0 translate-y-1" : "opacity-100 translate-y-0"
+        }`}
+      >
+        {ROLES[roleIndex]}
+      </span>
     </div>
   );
 }

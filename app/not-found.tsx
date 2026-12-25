@@ -32,14 +32,8 @@ export default function NotFound() {
             </Link>
           </MagneticButton>
           <Link
-            href="/projects"
-            className="nav-link min-h-[44px] px-4 font-mono-label text-xs text-[#A3A3A3] hover:text-[#A3E635]"
-          >
-            PROJECTS
-          </Link>
-          <Link
             href="/products"
-            className="nav-link min-h-[44px] px-4 font-mono-label text-xs text-[#A3A3A3] hover:text-[#A3E635]"
+            className="nav-link min-h-[44px] px-4 font-mono-label text-xs text-[#C8C8C8] hover:text-[#A3E635]"
           >
             PRODUCTS
           </Link>

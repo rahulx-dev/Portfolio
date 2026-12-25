@@ -20,20 +20,21 @@ function formatRelativeTime(dateString: string): string {
   const diff = Math.max(0, (Date.now() - new Date(dateString).getTime()) / 1000);
   const days = Math.floor(diff / 86400);
 
-  if (days === 0) return "Updated today";
-  if (days === 1) return "Updated yesterday";
-  if (days < 30) return `Updated ${days}d ago`;
+  if (days === 0) return "UPDATED TODAY";
+  if (days === 1) return "UPDATED YESTERDAY";
+  if (days < 30) return `UPDATED ${days}D AGO`;
 
   const months = Math.floor(days / 30);
-  if (months === 1) return "Updated 1mo ago";
-  if (months < 12) return `Updated ${months}mo ago`;
+  if (months === 1) return "UPDATED 1MO AGO";
+  if (months < 12) return `UPDATED ${months}MO AGO`;
 
   const years = Math.floor(days / 365);
-  return `Updated ${years}y ago`;
+  return `UPDATED ${years}Y AGO`;
 }
 
 export default function GitHubActivity() {
   const [repos, setRepos] = useState<Repo[] | null>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "fallback">("loading");
 
   useEffect(() => {
     let active = true;
@@ -44,7 +45,10 @@ export default function GitHubActivity() {
         if (cached) {
           const { timestamp, data } = JSON.parse(cached);
           if (Date.now() - timestamp < CACHE_TTL && Array.isArray(data) && data.length > 0) {
-            if (active) setRepos(data);
+            if (active) {
+              setRepos(data);
+              setStatus("ready");
+            }
             return;
           }
         }
@@ -52,13 +56,24 @@ export default function GitHubActivity() {
         // Ignore storage errors
       }
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4500);
+
       try {
         const res = await fetch(
-          "https://api.github.com/users/rahulx-dev/repos?sort=pushed&per_page=100"
+          "https://api.github.com/users/rahulx-dev/repos?sort=pushed&per_page=100",
+          { signal: controller.signal }
         );
-        if (!res.ok) return;
+        clearTimeout(timeoutId);
+        if (!res.ok) {
+          if (active) setStatus("fallback");
+          return;
+        }
         const data: Array<Repo & { fork: boolean }> = await res.json();
-        if (!Array.isArray(data)) return;
+        if (!Array.isArray(data)) {
+          if (active) setStatus("fallback");
+          return;
+        }
 
         const valid = data
           .filter((r) => !r.fork && r.name.toLowerCase() !== "rahulx-dev")
@@ -74,6 +89,7 @@ export default function GitHubActivity() {
 
         if (valid.length > 0 && active) {
           setRepos(valid);
+          setStatus("ready");
           try {
             localStorage.setItem(
               CACHE_KEY,
@@ -82,9 +98,13 @@ export default function GitHubActivity() {
           } catch {
             // Ignore quota errors
           }
+        } else if (active) {
+          setStatus("fallback");
         }
       } catch {
-        // Hide silently if GitHub API is unreachable
+        if (active) setStatus("fallback");
+      } finally {
+        clearTimeout(timeoutId);
       }
     }
 
@@ -94,59 +114,106 @@ export default function GitHubActivity() {
     };
   }, []);
 
-  if (!repos || repos.length === 0) {
-    return null;
-  }
-
   return (
     <section
+      id="github"
       aria-labelledby="github-heading"
-      className="py-24 sm:py-32 border-t border-[#262626] px-6 sm:px-8 md:px-12 max-w-7xl mx-auto"
+      className="py-14 sm:py-20 border-t border-[#262626] px-6 sm:px-8 md:px-12 max-w-7xl mx-auto scroll-mt-20"
     >
       <SectionHeader
         id="github-heading"
-        number="04"
+        number="03"
         label="RECENTLY ON GITHUB"
         title="GITHUB"
+        actionHref="https://github.com/rahulx-dev"
+        actionLabel="VIEW PROFILE ↗"
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {repos.map((repo, index) => (
-          <ScrollReveal key={repo.id} delay={index * 0.08}>
-            <a
-              href={repo.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group h-full bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:-translate-y-1 transition-all duration-300 p-8 flex flex-col justify-between"
+      {status === "loading" && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6" aria-busy="true" aria-label="Loading GitHub repositories">
+          {[0, 1, 2, 3].map((slot) => (
+            <div
+              key={slot}
+              className="min-h-[168px] bg-[#141414] border border-[#262626] p-6 sm:p-7 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <h3 className="font-heading text-xl sm:text-2xl font-bold text-white group-hover:text-[#A3E635] transition-colors">
-                    {repo.name}
-                  </h3>
-                  <span
-                    className="font-mono-label text-xs text-[#8F8F8F] group-hover:text-white transition-all duration-300 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  >
-                    ↗
-                  </span>
+                <div className="h-6 w-40 bg-[#1F1F1F] mb-3" />
+                <div className="h-4 w-full bg-[#1A1A1A] mb-2" />
+                <div className="h-4 w-3/4 bg-[#1A1A1A]" />
+              </div>
+              <div className="pt-4 border-t border-[#262626] flex items-center justify-between">
+                <div className="h-3 w-20 bg-[#1F1F1F]" />
+                <div className="h-3 w-24 bg-[#1F1F1F]" />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {status === "ready" && repos && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {repos.map((repo, index) => (
+            <ScrollReveal key={repo.id} delay={index * 0.06}>
+              <a
+                href={repo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group min-h-[168px] h-full bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:bg-[#181818] transition-colors duration-200 p-6 sm:p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-4 mb-2.5">
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold text-white group-hover:text-[#A3E635] transition-colors break-words">
+                      {repo.name}
+                    </h3>
+                    <span
+                      className="font-heading text-xl text-[#A3E635] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 leading-none"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
+                  </div>
+
+                  <p className="font-body text-sm text-[#C8C8C8] mb-5 leading-relaxed line-clamp-2">
+                    {repo.description?.trim() ||
+                      `Open-source ${repo.language ? `${repo.language} ` : ""}project repository on GitHub.`}
+                  </p>
                 </div>
 
-                {repo.description && (
-                  <p className="font-body text-sm text-[#A3A3A3] mb-6 leading-relaxed line-clamp-2">
-                    {repo.description}
-                  </p>
-                )}
-              </div>
+                <div className="flex items-center justify-between pt-4 border-t border-[#262626] font-mono-label text-xs text-[#B5B5B5]">
+                  <span>{(repo.language || "CODE").toUpperCase()}</span>
+                  <span>{formatRelativeTime(repo.pushed_at)}</span>
+                </div>
+              </a>
+            </ScrollReveal>
+          ))}
+        </div>
+      )}
 
-              <div className="flex items-center justify-between pt-4 border-t border-[#262626] font-mono-label text-xs text-[#8F8F8F]">
-                <span>{repo.language || "CODE"}</span>
-                <span>{formatRelativeTime(repo.pushed_at)}</span>
-              </div>
-            </a>
-          </ScrollReveal>
-        ))}
-      </div>
+      {status === "fallback" && (
+        <a
+          href="https://github.com/rahulx-dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group min-h-[168px] bg-[#141414] border border-[#262626] hover:border-[#A3E635] hover:bg-[#181818] transition-colors duration-200 p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+        >
+          <div>
+            <p className="font-mono-label text-xs text-[#A3E635] tracking-widest mb-2">
+              GITHUB.COM/RAHULX-DEV
+            </p>
+            <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white group-hover:text-[#A3E635] transition-colors mb-2">
+              Explore open-source repositories
+            </h3>
+            <p className="font-body text-sm sm:text-base text-[#C8C8C8]">
+              View Android, React Native, and Next.js source code directly on GitHub.
+            </p>
+          </div>
+          <span
+            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-[#A3E635] text-[#0A0A0A] font-mono-label text-xs font-bold tracking-wider rounded-full shrink-0 self-start sm:self-center"
+          >
+            OPEN GITHUB ↗
+          </span>
+        </a>
+      )}
     </section>
   );
 }

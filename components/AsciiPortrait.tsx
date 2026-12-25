@@ -64,7 +64,7 @@ export default function AsciiPortrait({
         }
       }
 
-      ctx.font = "12px monospace";
+      ctx.font = "bold 12px monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
@@ -86,7 +86,8 @@ export default function AsciiPortrait({
           }
           p.dx *= 0.82;
           p.dy *= 0.82;
-          const base = 30 + p.lum * 140;
+          const stretched = Math.min(1, Math.max(0, (p.lum - 0.06) / 0.8));
+          const base = Math.round(64 + Math.pow(stretched, 0.72) * 191);
           const r = Math.round(base + (ACCENT[0] - base) * glow);
           const g = Math.round(base + (ACCENT[1] - base) * glow);
           const b = Math.round(base + (ACCENT[2] - base) * glow);

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export default function LiveClock() {
-  const [timeString, setTimeString] = useState<string>("--:--:-- IST");
+  const [timeString, setTimeString] = useState<string | null>(null);
 
   useEffect(() => {
     const formatter = new Intl.DateTimeFormat("en-GB", {
@@ -23,5 +23,18 @@ export default function LiveClock() {
     return () => clearInterval(timer);
   }, []);
 
-  return <span suppressHydrationWarning className="tabular-nums font-mono-label">{timeString}</span>;
+  return (
+    <span
+      suppressHydrationWarning
+      className="inline-block min-w-[12ch] tabular-nums font-mono-label"
+    >
+      {timeString ? (
+        timeString
+      ) : (
+        <span className="opacity-0 select-none" aria-hidden="true">
+          00:00:00 IST
+        </span>
+      )}
+    </span>
+  );
 }

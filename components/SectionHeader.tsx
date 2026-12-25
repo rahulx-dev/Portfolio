@@ -47,25 +47,17 @@ export default function SectionHeader({
   }, []);
 
   return (
-    <div ref={ref} className="mb-12 sm:mb-16">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div ref={ref} className="mb-8 sm:mb-10">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
         <div>
-          <p className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest mb-3 flex items-center gap-2.5">
-            <span
-              className="inline-block transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{
-                opacity: visible ? 1 : 0,
-                transform: visible ? "translateY(0)" : "translateY(6px)",
-              }}
-            >
-              {number}
-            </span>
-            <span className="text-[#404040]" aria-hidden="true">/</span>
+          <p className="font-mono-label text-xs sm:text-sm text-[#A3E635] tracking-widest mb-2.5 flex items-center gap-2.5">
+            <span>{number}</span>
+            <span className="text-[#525252]" aria-hidden="true">/</span>
             <span>{label}</span>
           </p>
           <h2
             id={id}
-            className="font-heading text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white tracking-tight leading-none uppercase"
+            className="font-heading text-[clamp(2.1rem,5vw,3.75rem)] font-bold text-white tracking-tight leading-none uppercase"
           >
             {title}
           </h2>
@@ -74,7 +66,7 @@ export default function SectionHeader({
         {actionHref && actionLabel && (
           <Link
             href={actionHref}
-            className="nav-link font-mono-label text-xs sm:text-sm text-[#A3A3A3] hover:text-[#A3E635] transition-colors self-start sm:self-auto mb-1 min-h-[44px] inline-flex items-center"
+            className="nav-link font-mono-label text-xs sm:text-[13px] text-[#C8C8C8] hover:text-[#A3E635] transition-colors self-start sm:self-auto mb-1 min-h-[44px] inline-flex items-center"
           >
             {actionLabel}
           </Link>

@@ -52,9 +52,9 @@ export interface ProductItem {
 }
 
 export const SITE_METADATA = {
-  title: "Lucky — Android & Web App Developer",
+  title: "Lucky - LUCKYXDEV | Android & Web App Developer",
   description:
-    "Android and web developer in Bokaro, India. I design, build, and ship apps end to end clean interfaces, offline first mobile apps, and fast web software.",
+    "LUCKYXDEV - Lucky builds Android and web apps people actually use. Clean, fast and shipped end to end.",
   url: "https://luckyxdev.me",
   author: "Lucky",
   displayName: "Lucky",
@@ -66,50 +66,46 @@ export const SITE_METADATA = {
       label: "GITHUB",
       href: "https://github.com/rahulx-dev",
     },
-    {
-      label: "LINKEDIN",
-      href: "https://www.linkedin.com/in/rahul-mahato-46111234a/",
-    },
   ],
 };
 
 export const GYM_APK_URL =
-  "https://www.mediafire.com/file/he2bza6i57nxqhi/Royal-Gym-v1.0.8-Universal.apk/file";
+  "https://www.mediafire.com/file/3i695ruohq287rf/RoyalGym-v1.0.9-release.apk/file";
 
 export const GYM_INSTAGRAM_URL = "https://instagram.com/npx_li";
 
 export const ABOUT_COPY =
-  "Developer from Jharkhand, India. I build Android and web apps end to end no bloat, just software that ships.";
+  "Developer from Jharkhand, India. I build Android and web apps end to end — no bloat, just software that ships.";
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "arise",
-    slug: "arise",
-    name: "ARISE",
-    tagline: "Fitness tracker with workout gated app blocking.",
-    year: "2027",
-    type: "MOBILE APP",
-    metaStatus: "ACTIVE DEV",
-    whatItIs: [
-      "Pairs daily workouts with screen-time discipline.",
-      "Complete exercise targets to unlock restricted apps on your phone.",
-    ],
-    builtWith: ["React Native", "TypeScript", "Tailwind CSS", "Expo", "SQLite"],
-    status: "In development • Launching 2027",
-  },
-  {
     id: "gym-management",
     slug: "gym-management",
-    name: "Gym Management",
-    tagline: "Offline Android app for member dues and WhatsApp reminders.",
+    name: "Royal Gym",
+    tagline: "Offline Android app for member dues, receipts, and WhatsApp reminders.",
     year: "2026",
     type: "ANDROID APP",
     metaStatus: "RELEASED",
     whatItIs: [
-      "Built for gym owners to track members, calculate monthly dues, and send one tap WhatsApp reminders without spreadsheets.",
+      "Built for gym owners to track members, calculate monthly dues, and send one-tap WhatsApp reminders without spreadsheets.",
     ],
     builtWith: ["React Native", "Expo", "SQLite", "TypeScript"],
-    status: "Android APK available for download.",
+    status: "Android APK v1.0.9 available for download.",
+  },
+  {
+    id: "arise",
+    slug: "arise",
+    name: "ARISE",
+    tagline: "Fitness tracker with workout-gated app blocking.",
+    year: "COMING SOON",
+    type: "MOBILE APP",
+    metaStatus: "COMING SOON",
+    whatItIs: [
+      "Pairs daily workouts with screen-time discipline.",
+      "Complete exercise targets to unlock restricted apps on your phone.",
+    ],
+    builtWith: ["React Native", "TypeScript", "Expo", "SQLite"],
+    status: "In development • Coming soon",
   },
 ];
 
@@ -119,11 +115,11 @@ export const PRODUCTS: ProductItem[] = [
     slug: "gym-management",
     name: "Royal Gym",
     tagline: "The register book is retired.",
-    tag: "v1.0.8 APK",
+    tag: "v1.0.9 APK",
     type: "ANDROID APP",
     metaStatus: "AVAILABLE",
     downloadUrl: GYM_APK_URL,
-    buttonText: "Download / Update APK (v1.0.8)",
+    buttonText: "Download / Update APK (v1.0.9)",
     intro:
       "Offline-first Android app that replaces gym registers. Track member dues, settle payments, share digital receipts, and send WhatsApp reminders on-device.",
     features: [

@@ -354,7 +354,7 @@ export default function ProductCommunity({ slug }: { slug: string }) {
         <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight uppercase mb-2">
           User reviews
         </h2>
-        <p className="font-body text-sm sm:text-base text-[#A3A3A3]">
+        <p className="font-body text-sm sm:text-base text-[#C8C8C8]">
           No login required. One review per network, minimum 20 characters.
         </p>
       </div>
@@ -389,11 +389,17 @@ export default function ProductCommunity({ slug }: { slug: string }) {
               </p>
 
               <div className="flex items-center justify-between">
-                <span className="font-mono-label text-xs text-[#8F8F8F]">YOUR RATING</span>
+                <span className="font-mono-label text-xs text-[#C8C8C8]">YOUR RATING</span>
                 <StarRow value={rating} onChange={setRating} />
               </div>
 
-              <div className="relative">
+              <div>
+                <label
+                  htmlFor={`review-name-${slug}`}
+                  className="block font-mono-label text-xs text-[#D4D4D4] mb-2 tracking-wider"
+                >
+                  Your name <span className="text-[#A3E635]" aria-hidden="true">*</span>
+                </label>
                 <input
                   id={`review-name-${slug}`}
                   type="text"
@@ -401,45 +407,37 @@ export default function ProductCommunity({ slug }: { slug: string }) {
                   maxLength={50}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder=" "
-                  className="peer w-full px-4 pt-6 pb-2.5 bg-[#0F0F0F] border border-[#262626] focus:border-[#A3E635] focus:shadow-[0_0_0_3px_rgba(163,230,53,0.12)] text-white text-sm focus:outline-none transition-all"
+                  placeholder="e.g. Rohit Verma"
+                  className="w-full px-4 py-3 bg-[#0F0F0F] border border-[#2A2A2A] focus:border-[#A3E635] focus:shadow-[0_0_0_3px_rgba(163,230,53,0.12)] text-white placeholder:text-[#8A8A8A] text-sm focus:outline-none transition-all"
                 />
-                <label
-                  htmlFor={`review-name-${slug}`}
-                  className="pointer-events-none absolute left-4 top-2 font-mono-label text-[10px] text-[#8F8F8F] transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-xs peer-focus:top-2 peer-focus:text-[10px] peer-focus:text-[#A3E635]"
-                >
-                  Your name
-                </label>
               </div>
 
               <div>
-                <div className="relative">
-                  <textarea
-                    id={`review-comment-${slug}`}
-                    required
-                    rows={4}
-                    maxLength={MAX_COMMENT}
-                    value={comment}
-                    onChange={(e) => setComment(e.target.value)}
-                    placeholder=" "
-                    className="peer w-full px-4 pt-6 pb-2.5 bg-[#0F0F0F] border border-[#262626] focus:border-[#A3E635] focus:shadow-[0_0_0_3px_rgba(163,230,53,0.12)] text-white text-sm focus:outline-none transition-all resize-none"
-                  />
-                  <label
-                    htmlFor={`review-comment-${slug}`}
-                    className="pointer-events-none absolute left-4 top-2 font-mono-label text-[10px] text-[#8F8F8F] transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-xs peer-focus:top-2 peer-focus:text-[10px] peer-focus:text-[#A3E635]"
-                  >
-                    Your review (min 20 chars)
-                  </label>
-                </div>
-                <div className="mt-1.5 flex items-center justify-between font-mono-label text-[10px]">
+                <label
+                  htmlFor={`review-comment-${slug}`}
+                  className="block font-mono-label text-xs text-[#D4D4D4] mb-2 tracking-wider"
+                >
+                  Your review (min 20 chars) <span className="text-[#A3E635]" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id={`review-comment-${slug}`}
+                  required
+                  rows={4}
+                  maxLength={MAX_COMMENT}
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  placeholder="Share how you use the app..."
+                  className="w-full px-4 py-3 bg-[#0F0F0F] border border-[#2A2A2A] focus:border-[#A3E635] focus:shadow-[0_0_0_3px_rgba(163,230,53,0.12)] text-white placeholder:text-[#8A8A8A] text-sm focus:outline-none transition-all resize-none"
+                />
+                <div className="mt-1.5 flex items-center justify-between font-mono-label text-xs">
                   <span
                     className={
-                      trimmedCommentLen >= MIN_COMMENT ? "text-[#A3E635]" : "text-[#8F8F8F]"
+                      trimmedCommentLen >= MIN_COMMENT ? "text-[#A3E635]" : "text-[#B5B5B5]"
                     }
                   >
                     {trimmedCommentLen}/{MIN_COMMENT} MIN CHARS
                   </span>
-                  <span className="text-[#8F8F8F] tabular-nums">
+                  <span className="text-[#B5B5B5] tabular-nums">
                     {comment.length}/{MAX_COMMENT}
                   </span>
                 </div>
@@ -482,7 +480,7 @@ export default function ProductCommunity({ slug }: { slug: string }) {
           )}
 
           {loading ? (
-            <div className="bg-[#141414] border border-[#262626] p-8 font-mono-label text-xs text-[#8F8F8F]">
+            <div className="bg-[#141414] border border-[#262626] p-8 font-mono-label text-xs text-[#B5B5B5]">
               LOADING REVIEWS...
             </div>
           ) : data.reviews.length === 0 ? (
@@ -490,7 +488,7 @@ export default function ProductCommunity({ slug }: { slug: string }) {
               <p className="font-heading text-lg font-bold text-white mb-1">
                 No reviews yet
               </p>
-              <p className="font-body text-sm text-[#8F8F8F]">
+              <p className="font-body text-sm text-[#C8C8C8]">
                 Be the first to share honest feedback after trying the app.
               </p>
             </div>
@@ -520,7 +518,7 @@ export default function ProductCommunity({ slug }: { slug: string }) {
 
                     <div className="flex items-center gap-3">
                       <StarRow value={rev.rating} readonly />
-                      <span className="font-mono-label text-[10px] text-[#8F8F8F]">
+                      <span className="font-mono-label text-xs text-[#B5B5B5]">
                         {formatDate(rev.createdAt)}
                         {rev.updatedAt !== rev.createdAt ? " • EDITED" : ""}
                       </span>
@@ -530,7 +528,7 @@ export default function ProductCommunity({ slug }: { slug: string }) {
                   {isEditing ? (
                     <div className="space-y-3 mt-4">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono-label text-[10px] text-[#8F8F8F]">
+                        <span className="font-mono-label text-xs text-[#B5B5B5]">
                           UPDATE RATING
                         </span>
                         <StarRow value={editRating} onChange={setEditRating} />
@@ -543,7 +541,7 @@ export default function ProductCommunity({ slug }: { slug: string }) {
                         className="w-full p-3 bg-[#0F0F0F] border border-[#262626] focus:border-[#A3E635] text-white text-sm focus:outline-none resize-none"
                       />
                       <div className="flex items-center justify-between">
-                        <span className="font-mono-label text-[10px] text-[#8F8F8F]">
+                        <span className="font-mono-label text-xs text-[#B5B5B5]">
                           {editComment.trim().length}/{MIN_COMMENT} MIN CHARS
                         </span>
                         <div className="flex items-center gap-2">
@@ -553,7 +551,7 @@ export default function ProductCommunity({ slug }: { slug: string }) {
                               setEditingId(null);
                               setActionError(null);
                             }}
-                            className="min-h-[44px] px-4 font-mono-label text-xs text-[#8F8F8F] hover:text-white cursor-pointer"
+                            className="min-h-[44px] px-4 font-mono-label text-xs text-[#B5B5B5] hover:text-white cursor-pointer"
                           >
                             CANCEL
                           </button>
@@ -603,7 +601,7 @@ export default function ProductCommunity({ slug }: { slug: string }) {
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteId(null)}
-                                className="min-h-[44px] font-mono-label text-xs text-[#8F8F8F] hover:text-white cursor-pointer"
+                                className="min-h-[44px] font-mono-label text-xs text-[#B5B5B5] hover:text-white cursor-pointer"
                               >
                                 CANCEL
                               </button>
@@ -612,7 +610,7 @@ export default function ProductCommunity({ slug }: { slug: string }) {
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(rev.id)}
-                              className="min-h-[44px] font-mono-label text-xs text-[#8F8F8F] hover:text-[#FCA5A5] transition-colors cursor-pointer"
+                              className="min-h-[44px] font-mono-label text-xs text-[#B5B5B5] hover:text-[#FCA5A5] transition-colors cursor-pointer"
                             >
                               DELETE
                             </button>

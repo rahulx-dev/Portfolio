@@ -27,8 +27,8 @@ export default function ProtectedEmail({ className = "", label }: ProtectedEmail
 
   if (!address) {
     return (
-      <span className={className} aria-label="Contact email">
-        {label || "email [protected]"}
+      <span className={`${className} opacity-0 select-none`} aria-hidden="true">
+        {label || "contact"}
       </span>
     );
   }

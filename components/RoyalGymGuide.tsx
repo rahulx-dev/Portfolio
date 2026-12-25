@@ -209,7 +209,7 @@ export default function RoyalGymGuide() {
                     <h3 className="font-heading text-lg sm:text-xl font-bold text-white">
                       {step.title}
                     </h3>
-                    <p className="font-body text-xs sm:text-sm text-[#8F8F8F] mt-0.5">
+                    <p className="font-body text-xs sm:text-sm text-[#B5B5B5] mt-0.5">
                       {step.summary}
                     </p>
                   </div>

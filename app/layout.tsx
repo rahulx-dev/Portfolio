@@ -6,7 +6,6 @@ import ContactFooter from "@/components/ContactFooter";
 import SmoothScroll from "@/components/SmoothScroll";
 import PageTransition from "@/components/PageTransition";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
-import CustomCursor from "@/components/CustomCursor";
 import { SITE_METADATA } from "@/lib/data";
 
 const spaceGrotesk = Space_Grotesk({
@@ -85,7 +84,6 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-[#0A0A0A] text-[#F5F5F5] antialiased selection:bg-[#A3E635] selection:text-[#0A0A0A] overflow-x-hidden"
       >
         <div className="film-grain" aria-hidden="true" />
-        <CustomCursor />
         <ScrollProgressBar />
 
         <SmoothScroll>

@@ -21,7 +21,7 @@ export default function MarqueeStrip() {
       className="group w-full border-y border-[#262626] bg-[#0A0A0A] py-3.5 overflow-hidden select-none"
       aria-label="Capabilities ticker"
     >
-      <div className="animate-marquee-strip group-hover:[animation-play-state:paused] font-mono-label text-xs sm:text-sm tracking-widest text-[#8F8F8F] uppercase whitespace-nowrap flex">
+      <div className="animate-marquee-strip group-hover:[animation-play-state:paused] font-mono-label text-xs sm:text-sm tracking-widest text-[#B5B5B5] uppercase whitespace-nowrap flex">
         <StripGroup />
         <StripGroup />
         <StripGroup />

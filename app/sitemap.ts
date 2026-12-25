@@ -6,22 +6,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://luckyxdev.me";
   const routes = [
     "",
-    "/projects",
-    "/projects/arise",
-    "/projects/gym-management",
     "/products",
-    "/products/arise",
     "/products/gym-management",
+    "/products/arise",
   ];
 
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date("2026-12-09"),
+    lastModified: new Date("2026-12-25"),
     changeFrequency: route === "" ? ("monthly" as const) : ("weekly" as const),
     priority:
       route === ""
         ? 1.0
-        : route.startsWith("/projects/") || route.startsWith("/products/")
+        : route.startsWith("/products/")
         ? 0.8
         : 0.9,
   }));
